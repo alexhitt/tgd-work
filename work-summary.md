@@ -54,9 +54,3 @@ HelmTrax videos folder (Google Drive): https://drive.google.com/drive/folders/1C
   - Kimi K3 Tutorial: Create a 7-Day Moving Checklist: https://www.youtube.com/watch?v=p-Yit-8ucb8
   - MiniMax H3 Max Tutorial: Create a Robot Watering Animation: https://www.youtube.com/watch?v=41UGnBZCmqQ
   - Grok Imagine Image 2.0 Tutorial: Create a Glowing Jellyfish Image: https://www.youtube.com/watch?v=x2ekFbd0iM8
-
-## Every week
-- AI Genius Club Training, Tuesday 1:00 PM ET
-- TEAM ALEX, Wednesday 11:00 AM ET
-- Open Mic Night, Wednesday 4:00 PM ET
-- Weekly marketing meeting with Tim, Sandra and Alex
