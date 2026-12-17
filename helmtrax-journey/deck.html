@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Share HelmTrax · Member Journey Presentation</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0B0814;
+  color: #0F172A;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(11, 8, 20, 0.88) 0%, rgba(11, 8, 20, 0) 100%);
+  color: #fff;
+  transition: opacity 0.3s ease;
+}
+.hud.is-hidden { opacity: 0; pointer-events: none; }
+.hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hud-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(20, 14, 38, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font: 600 13px/1 "Inter", -apple-system, sans-serif;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hud-btn:hover { background: rgba(99, 14, 212, 0.88); border-color: rgba(251, 204, 52, 0.7); }
+.hud-counter {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.viewport { position: fixed; inset: 0; background: #0B0814; }
+.stage-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  overflow: hidden;
+  box-shadow: 0 32px 120px rgba(0, 0, 0, 0.65);
+}
+section.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+section.slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
+
+.notes-drawer {
+  position: fixed;
+  top: 58px;
+  right: 16px;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  z-index: 45;
+  background: rgba(17, 13, 30, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 18px 20px;
+  color: #F8FAFC;
+  display: none;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+.notes-drawer.is-open { display: block; }
+.notes-drawer h3 { font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.08em; color: #FBCC34; margin-bottom: 8px; }
+.notes-drawer p { font-size: 15px; line-height: 1.55; color: #E2E8F0; white-space: pre-line; }
+
+.grid-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(11, 8, 20, 0.96);
+  padding: 68px 24px 32px;
+  overflow-y: auto;
+  display: none;
+}
+.grid-modal.is-open { display: block; }
+.grid-list {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.grid-item {
+  appearance: none;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 16px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.grid-item.is-current { border-color: #FBCC34; background: rgba(99, 14, 212, 0.45); }
+.grid-item .gn { font-size: 12px; font-weight: 750; color: #FBCC34; text-transform: uppercase; }
+.grid-item .gt { font-size: 16px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="hud" id="hud">
+  <div class="hud-group">
+    <a class="hud-btn" href="index.html">← Team Handoff Hub</a>
+    <span class="hud-counter" id="counter">1 / 12</span>
+  </div>
+  <div class="hud-group">
+    <button class="hud-btn" id="btnPrev" type="button">← Prev</button>
+    <button class="hud-btn" id="btnNext" type="button">Next →</button>
+    <button class="hud-btn" id="btnGrid" type="button">Slides (G)</button>
+    <button class="hud-btn" id="btnNotes" type="button">Notes (N)</button>
+    <button class="hud-btn" id="btnFs" type="button">Fullscreen (F)</button>
+  </div>
+</div>
+
+<div class="viewport">
+  <div class="stage-frame" id="stageFrame">
+    <section class="slide slide-canvas theme-light is-active" data-slide="1" data-title="Development Handoff Kit">
+            <div class="stage-stack">
+              <div class="kicker">Development Handoff Kit · HelmTrax Implementation</div>
+              <div class="brand-row">
+                <span class="ht-badge"><img class="ht-mark" src="assets/ht-mark.png" alt="HelmTrax"></span>
+                <span class="brand-div" aria-hidden="true"></span>
+                <img class="tgd-mark" src="assets/tgd-logo-full-color.png" alt="The Great Discovery">
+              </div>
+              <h1 class="h1">Share <span class="accent">HelmTrax</span></h1>
+              <p class="subline">7-step onboarding &amp; self-perpetuating duplication funnel.</p>
+              <span class="byline">Prepared by Alex Hitt · Assigned Journey Lead, The Great Discovery</span>
+            </div></section><section class="slide slide-canvas theme-purple" data-slide="2" data-title="Self-Perpetuating Duplication">
+            <div class="stage-stack">
+              <div class="kicker">Project Goal · Self-Perpetuating Duplication</div>
+              <div class="tri-stats">
+                <div class="stat-tile"><span class="big">7</span><span class="lbl">Onboarding Steps</span></div>
+                <div class="stat-tile"><span class="big">8</span><span class="lbl">Ready Emails</span></div>
+                <div class="stat-tile"><span class="big">1</span><span class="lbl">New Token</span></div>
+              </div>
+              <div class="pill-row">
+                <span class="flow-pill">1. Join Free</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-pill">2. 7-Step Setup</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-pill">3. Contacts Invited</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-pill">4. Loop Repeats</span>
+              </div>
+            </div></section><section class="slide slide-canvas theme-light" data-slide="3" data-title="Four Steps. One Loop.">
+            <div class="stage-stack">
+              <h2 class="h2">Four steps. <span class="accent">One loop.</span></h2>
+              <div class="steps-4">
+                <div class="step-tile">
+                  <img src="assets/profile.png" alt="Join Free">
+                  <div class="t-title">Join Free</div>
+                  <div class="t-sub">$0 · Live on TGD</div>
+                </div>
+                <div class="step-tile">
+                  <img src="assets/calendar.png" alt="Set Up">
+                  <div class="t-title">Set Up</div>
+                  <div class="t-sub">10 Min or Live Call</div>
+                </div>
+                <div class="step-tile">
+                  <img src="assets/contacts.png" alt="Share">
+                  <div class="t-title">Share</div>
+                  <div class="t-sub">Step 7 · 3 Links</div>
+                </div>
+                <div class="step-tile">
+                  <img src="assets/ai.png" alt="Upgrade">
+                  <div class="t-title">Upgrade</div>
+                  <div class="t-sub">Starter $25/mo</div>
+                </div>
+              </div>
+              <div class="loop-badge">↺ Contacts sign up → Loop repeats automatically</div>
+            </div></section><section class="slide slide-canvas theme-purple" data-slide="4" data-title="Complete Screenshot Journey Map">
+            <div class="stage-stack" style="gap:24px;">
+              <div class="kicker">Visual Architecture · Mermaid Screenshot Map</div>
+              <h2 class="h2" style="font-size:74px;">Every stage. <span class="accent">Mapped &amp; screenshotted.</span></h2>
+              <div class="map-frame">
+                <img src="assets/journey-map-full.jpg" alt="Complete 7-Step Share HelmTrax Screenshot Journey Map">
+              </div>
+            </div></section><section class="slide slide-canvas theme-light" data-slide="5" data-title="Every Live Screen in Order">
+            <div class="stage-stack" style="gap:28px;">
+              <div class="kicker">Screen-by-Screen Record · Live &amp; Ready to Wire</div>
+              <h2 class="h2" style="font-size:76px;">Every screen in the <span class="accent">7-step journey.</span></h2>
+              <div class="gallery-6">
+                <div class="gal-card">
+                  <div class="gal-shot"><img src="assets/stages/s1-funnel.jpg" alt="Stage 1 Free Funnel"></div>
+                  <div class="gal-meta"><strong>1. Free TGD Funnel</strong><span class="gal-num">Live</span></div>
+                </div>
+                <div class="gal-card">
+                  <div class="gal-shot"><img src="assets/stages/s2-welcome.jpg" alt="Stage 2 Welcome and SSO"></div>
+                  <div class="gal-meta"><strong>2. Welcome + SSO</strong><span class="gal-num">Phase 2</span></div>
+                </div>
+                <div class="gal-card">
+                  <div class="gal-shot"><img src="assets/stages/s3-setup.jpg" alt="Stage 3 Guided Setup"></div>
+                  <div class="gal-meta"><strong>3. Steps 1–6 Setup</strong><span class="gal-num">Live</span></div>
+                </div>
+                <div class="gal-card">
+                  <div class="gal-shot"><img src="assets/stages/s4-calendar.jpg" alt="Stage 4 Live Calendar"></div>
+                  <div class="gal-meta"><strong>4. Live TGD Calendar</strong><span class="gal-num is-gold">Flow 1</span></div>
+                </div>
+                <div class="gal-card">
+                  <div class="gal-shot"><img src="assets/stages/s5-step7.png" alt="Stage 5 Step 7 Share"></div>
+                  <div class="gal-meta"><strong>5. Step 7 Viral Gate</strong><span class="gal-num is-gold">Phase 1</span></div>
+                </div>
+                <div class="gal-card">
+                  <div class="gal-shot"><img src="assets/stages/s6-pricing.jpg" alt="Stage 6 Live Pricing"></div>
+                  <div class="gal-meta"><strong>6. Paid Upgrade Page</strong><span class="gal-num">Flow 2</span></div>
+                </div>
+              </div>
+            </div></section><section class="slide slide-canvas theme-purple" data-slide="6" data-title="Flow 1: Finish Setup">
+            <div class="stage-stack">
+              <div class="kicker">Flow 1 · Platform → New Free Member</div>
+              <h2 class="h2">Fast setup. <span class="accent">Zero stalled accounts.</span></h2>
+              <div class="split-stage">
+                <div class="glass-panel">
+                  <div class="panel-head">
+                    <span class="panel-title">Guided Setup</span>
+                    <span class="ui-chip ui-chip-green">6 + Step 7</span>
+                  </div>
+                  <div class="setup-rows">
+                    <div class="setup-row">
+                      <div><strong>Steps 1–6 · Core Basics</strong><span>Profile · Gmail · Booking · Top Contacts</span></div>
+                      <span class="ui-chip ui-chip-green">✓ Live</span>
+                    </div>
+                    <div class="setup-row">
+                      <div><strong>4 Short Setup Videos</strong><span>2–3 min each · Covers included</span></div>
+                      <span class="ui-chip ui-chip-soft">✓ Ready</span>
+                    </div>
+                    <div class="setup-row is-gold">
+                      <div><strong>Step 7 · Share HelmTrax</strong><span>Required to finish setup</span></div>
+                      <span style="font-size:24px;font-weight:850;">Gate →</span>
+                    </div>
+                  </div>
+                  <div class="cal-foot">
+                    <span class="cal-lbl">Setup time:</span>
+                    <span class="ui-chip ui-chip-soft">~10 min self-serve</span>
+                  </div>
+                </div>
+                <div class="glass-panel">
+                  <div class="panel-head">
+                    <span class="panel-title">3 Rescue Emails</span>
+                    <span class="ui-chip ui-chip-soft">Stops on Step 7</span>
+                  </div>
+                  <div class="drip-list">
+                    <div class="drip-card">
+                      <div class="drip-time">Right Away</div>
+                      <div class="drip-copy"><strong>1A · Account Ready</strong><span>Launch Setup or TGD Calendar</span></div>
+                    </div>
+                    <div class="drip-card">
+                      <div class="drip-time">Day 1</div>
+                      <div class="drip-copy"><strong>1B · Need a Hand?</strong><span>Gmail safety note + Booking tip</span></div>
+                    </div>
+                    <div class="drip-card">
+                      <div class="drip-time">Day 4</div>
+                      <div class="drip-copy"><strong>1C · Set Up Live</strong><span>Evergreen TGD Calendar invite</span></div>
+                    </div>
+                  </div>
+                  <div class="cal-foot">
+                    <span class="cal-lbl">Live help:</span>
+                    <span class="ui-chip ui-chip-gold">thegreatdiscovery.com/calendar</span>
+                  </div>
+                </div>
+              </div>
+            </div></section><section class="slide slide-canvas theme-light" data-slide="7" data-title="Step 7: Share HelmTrax">
+            <div class="stage-stack">
+              <div class="kicker">The Viral Gate · Inside Account Setup</div>
+              <h2 class="h2">Step 7: <span class="accent">Share HelmTrax</span></h2>
+              <div class="app-mock">
+                <div class="app-mock-top">
+                  <span class="app-mock-title">Step 7 of 7 · Share HelmTrax</span>
+                  <span class="ui-chip ui-chip-green">Up to 25 Top Contacts (Free)</span>
+                </div>
+                <div class="app-email-box">
+                  <strong>Subject:</strong> A free tool I am using<br><br>
+                  Hi Sarah, I just set up HelmTrax from The Great Discovery — contacts, booking calendar, and one link for everything I do, at no cost.
+                  <div class="tok-chips">
+                    <span class="tok-chip">1. Referral Funnel</span>
+                    <span class="tok-chip">2. Profile Page</span>
+                    <span class="tok-chip">3. Booking Link</span>
+                  </div>
+                </div>
+                <div class="app-mock-foot">
+                  <span class="token-callout">1 New Token: ?affiliate={{member_username}}</span>
+                  <span class="mock-btn">Send &amp; Finish Setup</span>
+                </div>
+              </div>
+            </div></section><section class="slide slide-canvas theme-purple" data-slide="8" data-title="Flow 2: Paid Upgrade">
+            <div class="stage-stack">
+              <div class="kicker">Flow 2 · Setup Complete → Paid Plan</div>
+              <h2 class="h2">Upgrade for <span class="accent">autopilot.</span></h2>
+              <div class="tiers-3">
+                <div class="tier-card is-hero">
+                  <span class="ui-chip ui-chip-gold">Recommended</span>
+                  <div class="tier-name">Starter</div>
+                  <div class="tier-price">$25<small>/mo</small></div>
+                  <div class="tier-after">Pre-launch (moves to $39)</div>
+                  <div class="tier-feat">Auto Journeys · 1,000 emails/mo<br>Unlimited bookings</div>
+                </div>
+                <div class="tier-card">
+                  <span class="ui-chip">Custom Brand</span>
+                  <div class="tier-name">Deluxe</div>
+                  <div class="tier-price">$39<small>/mo</small></div>
+                  <div class="tier-after">Pre-launch (moves to $59)</div>
+                  <div class="tier-feat">Own domain · No branding<br>50k contacts</div>
+                </div>
+                <div class="tier-card">
+                  <span class="ui-chip">Full Scale</span>
+                  <div class="tier-name">Pro</div>
+                  <div class="tier-price">$49<small>/mo</small></div>
+                  <div class="tier-after">Pre-launch (moves to $79)</div>
+                  <div class="tier-feat">100k contacts · 3 admins<br>5,000 emails/mo</div>
+                </div>
+              </div>
+              <p class="subline">2 evergreen emails (+1 hr &amp; Day 4) → thegreatdiscovery.com/helmtrax</p>
+            </div></section><section class="slide slide-canvas theme-light" data-slide="9" data-title="Flow 3: 3-Link Follow-Up">
+            <div class="stage-stack">
+              <div class="kicker">Flow 3 · Member → Their Contacts</div>
+              <h2 class="h2">Every email carries <span class="accent">all 3 links.</span></h2>
+              <div class="inbox-3">
+                <div class="mail-card">
+                  <div class="mail-top"><span class="ui-chip ui-chip-green">3A · Step 7</span><span class="ui-chip">Free + Paid</span></div>
+                  <div class="mail-subj">A free tool I am using</div>
+                  <div class="mail-snippet">Pre-written invite sent at Step 7.</div>
+                  <div class="mail-bonus"><span class="ui-chip ui-chip-green">Works on Free (up to 25)</span></div>
+                </div>
+                <div class="mail-card">
+                  <div class="mail-top"><span class="ui-chip">3B · Day 3</span><span class="ui-chip ui-chip-amber">Starter+ Auto</span></div>
+                  <div class="mail-subj">Follow-up + live calendar</div>
+                  <div class="mail-snippet">Adds TGD Calendar under your link.</div>
+                  <div class="mail-bonus"><span class="ui-chip ui-chip-gold">+ TGD Calendar (?affiliate=you)</span></div>
+                </div>
+                <div class="mail-card">
+                  <div class="mail-top"><span class="ui-chip">3C · Day 7</span><span class="ui-chip ui-chip-amber">Starter+ Auto</span></div>
+                  <div class="mail-subj">Leaving my links here</div>
+                  <div class="mail-snippet">Friendly final note, zero pressure.</div>
+                  <div class="mail-bonus"><span class="ui-chip">Polite skip line included</span></div>
+                </div>
+              </div>
+              <div class="shared-3links">
+                <span class="shared-lbl">Every email includes:</span>
+                <div class="shared-pills">
+                  <span class="shared-pill">1. Referral Funnel</span>
+                  <span class="shared-pill">2. Profile Page</span>
+                  <span class="shared-pill">3. Booking Link</span>
+                </div>
+              </div>
+            </div></section><section class="slide slide-canvas theme-purple" data-slide="10" data-title="Tokens &amp; Operating Rules">
+            <div class="stage-stack">
+              <div class="kicker">Engineering Spec · Merge Tags &amp; Guardrails</div>
+              <h2 class="h2">Built clean. <span class="accent">Only 1 new token.</span></h2>
+              <div class="split-stage">
+                <div class="glass-panel">
+                  <div class="panel-head">
+                    <span class="panel-title">5 Merge Tokens</span>
+                    <span class="ui-chip ui-chip-green">4 Live · 1 New</span>
+                  </div>
+                  <div class="spec-rows">
+                    <div class="spec-row">
+                      <div><div class="spec-code">{{recipient_first_name}}</div><div class="spec-desc">Greeting across all 3 flows</div></div>
+                      <span class="ui-chip ui-chip-green">Live</span>
+                    </div>
+                    <div class="spec-row">
+                      <div><div class="spec-code">{{member_first_name}}</div><div class="spec-desc">Sender sign-off on Flow 3</div></div>
+                      <span class="ui-chip ui-chip-green">Live</span>
+                    </div>
+                    <div class="spec-row">
+                      <div><div class="spec-code">{{member_bio_url}} · {{scheduling_link}}</div><div class="spec-desc">Profile &amp; booking links on Flow 3</div></div>
+                      <span class="ui-chip ui-chip-green">Live</span>
+                    </div>
+                    <div class="spec-row is-gold">
+                      <div><div class="spec-code">{{member_username}}</div><div class="spec-desc">Referral + calendar · No "tgd1" fallback</div></div>
+                      <span class="ui-chip ui-chip-dark">ADD ONLY 1</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="glass-panel">
+                  <div class="panel-head">
+                    <span class="panel-title">Operating Rules</span>
+                    <span class="ui-chip ui-chip-soft">Ready to Wire</span>
+                  </div>
+                  <div class="spec-rows">
+                    <div class="spec-row">
+                      <div><strong style="font-size:27px;">Free Step 7 Cap: 1–25 Contacts</strong><div class="spec-desc">Fits 25/day Free limit · 50–100+ on Starter</div></div>
+                    </div>
+                    <div class="spec-row">
+                      <div><strong style="font-size:27px;">Upgrade Link + Billing Sync</strong><div class="spec-desc">thegreatdiscovery.com/helmtrax (confirm with Michael)</div></div>
+                    </div>
+                    <div class="spec-row">
+                      <div><strong style="font-size:27px;">Clean Week-1 Inbox (Phase 2)</strong><div class="spec-desc">Pause Weekly Engagement Score Days 0–6</div></div>
+                    </div>
+                    <div class="spec-row">
+                      <div><strong style="font-size:27px;">Brand Consistency</strong><div class="spec-desc">HelmTrax from The Great Discovery only</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div></section><section class="slide slide-canvas theme-light" data-slide="11" data-title="Two-Phase Launch Roadmap">
+            <div class="stage-stack">
+              <div class="kicker">Launch Roadmap · Before the Holiday Break</div>
+              <h2 class="h2">Two phases. <span class="accent">Fast launch.</span></h2>
+              <div class="phases-2">
+                <div class="phase-card is-p1">
+                  <span class="phase-tag">Phase 1 · Target Thu–Fri (Dec 17–18)</span>
+                  <div class="phase-title">Robert &amp; Saim · ~3–4 hrs</div>
+                  <ul class="phase-list">
+                    <li><b>1.</b><span>Add 1 token: {{member_username}}</span></li>
+                    <li><b>2.</b><span>Turn on Step 7 + Email 3A (1–25 Free)</span></li>
+                    <li><b>3.</b><span>Load 3 Setup emails (1A–1C)</span></li>
+                    <li><b>4.</b><span>Attach 4 setup video covers</span></li>
+                  </ul>
+                </div>
+                <div class="phase-card">
+                  <span class="phase-tag">Phase 2 · Follow-Up (Dec 18–23)</span>
+                  <div class="phase-title">Michael &amp; Saim · ~1 week</div>
+                  <ul class="phase-list">
+                    <li><b>1.</b><span>Turn on Paid Upgrade emails (2A–2B)</span></li>
+                    <li><b>2.</b><span>Turn on Starter+ Auto Follow-Up (3B–3C)</span></li>
+                    <li><b>3.</b><span>Connect Step 2 SSO + confirm billing sync</span></li>
+                    <li><b>4.</b><span>Pause Days 0–6 weekly score emails</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div></section><section class="slide slide-canvas theme-purple" data-slide="12" data-title="Ready for Your Dev Team">
+            <div class="stage-stack">
+              <img class="end-mark" src="assets/ht-mark.png" alt="HelmTrax">
+              <h2 class="h1-md">Ready for <span class="accent">your dev team.</span></h2>
+              <a class="end-btn" href="index.html">Open Video, 8 Emails &amp; Dev Spec →</a>
+              <p class="subline subline-gold">Journey Lead: Alex Hitt · Ready to test as soon as Phase 1 is live on HelmTrax</p>
+            </div></section>
+  </div>
+</div>
+
+<aside class="notes-drawer" id="notesDrawer">
+  <h3 id="notesTitle">Slide 1 Notes</h3>
+  <p id="notesBody"></p>
+</aside>
+
+<div class="grid-modal" id="gridModal">
+  <div class="grid-list" id="gridList"></div>
+</div>
+
+<script>
+(function () {
+  const NOTES = [{"num": 1, "title": "Development Handoff Kit", "notes": "Tim Taylor assigned Alex Hitt to lead the HelmTrax onboarding journey implementation. This Development Handoff Kit maps out the complete 7-step onboarding & self-perpetuating duplication funnel for Robert Proctor's team to add directly to the current HelmTrax site."}, {"num": 2, "title": "Self-Perpetuating Duplication", "notes": "Project context: HelmTrax already has strong onboarding basics (Steps 1\u20136 + 1-click contact import). We are adding Step 7 plus 8 automated emails and 1 new merge token so onboarding becomes a self-perpetuating system of duplication."}, {"num": 3, "title": "Four Steps. One Loop.", "notes": "1. Join Free ($0): Live on thegreatdiscovery.com/funnel/helmtrax.\n2. Set Up (~10 min self-serve or live call via thegreatdiscovery.com/calendar): Profile, Email/Calendar, Booking Link, 1-Click Top Contacts.\n3. Share (Step 7): 1-click invite to 1\u201325 contacts carrying referral funnel, profile page, and booking link.\n4. Upgrade: Unlock Starter ($25/mo) for automated Day 3 & Day 7 follow-up and 50\u2013100+ sends."}, {"num": 4, "title": "Complete Screenshot Journey Map", "notes": "Full end-to-end visual Mermaid journey chart showing every real funnel stage, both decision diamonds (Finished Step 7? and Paid Plan?), Flow 1 rescue loop, Flow 2 upgrade path, Flow 3 autopilot follow-up, and the golden self-perpetuating duplication loop back to Stage 1. Watch the 90-second narrated walkthrough in the Hub."}, {"num": 5, "title": "Every Live Screen in Order", "notes": "Visual screen-by-screen record across the funnel: (1) Live TGD free entry funnel, (2) Step 2 welcome & SSO handoff, (3) Existing 6-step HelmTrax guided setup, (4) Live evergreen TGD Events Calendar for rescue emails, (5) Step 7 Share HelmTrax viral gate, and (6) Live HelmTrax paid pricing tiers ($25 / $39 / $49)."}, {"num": 6, "title": "Flow 1: Finish Setup", "notes": "Plugs straight into HelmTrax's existing Incomplete Setup Journey (zero new TGD webhooks).\n- Left: Existing 6 setup steps + 4 short setup videos (cover images attached in email & Covers tab) + Step 7 completion gate.\n- Right: 3 timed rescue emails (Right Away, Day 1, Day 4) pointing to member-admin/setup and evergreen thegreatdiscovery.com/calendar. Stops automatically when Step 7 completes."}, {"num": 7, "title": "Step 7: Share HelmTrax", "notes": "The final step inside Account Setup. Setup stays incomplete until Step 7 sends.\nUses 1-click Gmail/Microsoft top-contact import capped at 1\u201325 contacts on Free (fitting the 25/day Free limit; 50\u2013100+ unlocks on Starter). Shows a live preview of all 3 member links before send. Only 1 new merge token required: {{member_username}}."}, {"num": 8, "title": "Flow 2: Paid Upgrade", "notes": "Triggers once setup_completed == true AND plan == free. Stops automatically on upgrade.\nTwo evergreen emails (+1 hr and Day 4) bridging active users from Free to Starter ($25/mo), Deluxe ($39/mo), or Pro ($49/mo). Links point to thegreatdiscovery.com/helmtrax \u2014 please confirm TGD checkout & HelmTrax billing sync with Michael."}, {"num": 9, "title": "Flow 3: 3-Link Follow-Up", "notes": "Sends from the member's HelmTrax CRM to their imported contacts. Every email includes all 3 member links.\n- 3A sends immediately at Step 7 on Free (1\u201325 contacts) and Paid (50\u2013100+).\n- 3B (Day 3) and 3C (Day 7) run automatically on Starter+ ($25/mo) and preview as an upgrade unlock inside Free. 3B also adds the member's affiliate-attributed TGD Calendar link (?affiliate={{member_username}})."}, {"num": 10, "title": "Tokens & Operating Rules", "notes": "Clean technical contract for Saim's team:\n- Only 1 new merge token needed: {{member_username}} (never falling back to tgd1). The other 4 tokens already exist.\n- Free Step 7 cap: 1\u201325 contacts (50\u2013100+ unlocks Starter).\n- Evergreen URLs only (setup, TGD calendar, and TGD upgrade page \u2014 confirm TGD/HelmTrax billing sync with Michael).\n- Pause Weekly Engagement Score emails during Days 0\u20136 in Phase 2 so Week 1 stays focused."}, {"num": 11, "title": "Two-Phase Launch Roadmap", "notes": "Clean rollout ahead of the Dec 25 holiday break and January free creator launch:\n- Phase 1 (Immediate, target Thu\u2013Fri Dec 17\u201318 if Saim has ~3\u20134 hrs, 0 new TGD hooks): Attach 4 setup video covers, add {{member_username}}, turn on Step 7 + Email 3A (1\u201325 Free), load 3 Setup emails (1A\u20131C).\n- Phase 2 (Follow-Up, Dec 18\u201323): Michael mounts Step 2 one-click SSO button & confirms upgrade billing sync; Robert & Saim enable Flow 2 paid upgrades, Flow 3 Starter+ auto follow-up, and pause Days 0\u20136 weekly score."}, {"num": 12, "title": "Ready for Your Dev Team", "notes": "Return to the Development Handoff Kit to watch both narrated videos (47-sec summary & 90-sec Mermaid chart walkthrough), inspect the full screenshot journey map, copy all 8 ready-to-paste emails, and download the 4 setup video covers."}];
+  const slides = Array.from(document.querySelectorAll('section.slide'));
+  const stage = document.getElementById('stageFrame');
+  const counter = document.getElementById('counter');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesBody = document.getElementById('notesBody');
+  const gridModal = document.getElementById('gridModal');
+  const gridList = document.getElementById('gridList');
+  const hud = document.getElementById('hud');
+  const params = new URLSearchParams(location.search);
+  const cleanMode = params.get('clean') === '1';
+  if (cleanMode) hud.style.display = 'none';
+
+  let idx = 0;
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (el, i) { el.classList.toggle('is-active', i === idx); });
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    notesTitle.textContent = 'Slide ' + (idx + 1) + ' · ' + NOTES[idx].title;
+    notesBody.textContent = NOTES[idx].notes;
+    Array.from(gridList.children).forEach(function (el, i) { el.classList.toggle('is-current', i === idx); });
+    if (!cleanMode) history.replaceState(null, '', '#slide-' + (idx + 1));
+  }
+  window.goSlide = show;
+
+  NOTES.forEach(function (item, i) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'grid-item';
+    b.innerHTML = '<span class="gn">Slide ' + item.num + '</span><span class="gt">' + item.title + '</span>';
+    b.addEventListener('click', function () { gridModal.classList.remove('is-open'); show(i); });
+    gridList.appendChild(b);
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', function () { show(idx - 1); });
+  document.getElementById('btnNext').addEventListener('click', function () { show(idx + 1); });
+  document.getElementById('btnNotes').addEventListener('click', function () { notesDrawer.classList.toggle('is-open'); });
+  document.getElementById('btnGrid').addEventListener('click', function () { gridModal.classList.toggle('is-open'); });
+  document.getElementById('btnFs').addEventListener('click', function () {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
+    else document.exitFullscreen().catch(function () {});
+  });
+
+  let sx = 0;
+  window.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('touchend', function (e) {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 48) show(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'n' || e.key === 'N') notesDrawer.classList.toggle('is-open');
+    else if (e.key === 'g' || e.key === 'G') gridModal.classList.toggle('is-open');
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('btnFs').click();
+    else if (e.key === 'Escape') { gridModal.classList.remove('is-open'); notesDrawer.classList.remove('is-open'); }
+  });
+
+  const m = location.hash.match(/slide-(\d+)/);
+  const qSlide = parseInt(params.get('slide') || '0', 10);
+  if (qSlide >= 1 && qSlide <= slides.length) show(qSlide - 1);
+  else if (m) show(parseInt(m[1], 10) - 1);
+  else show(0);
+})();
+</script>
+</body>
+</html>

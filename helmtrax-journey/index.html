@@ -1,0 +1,1961 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Share HelmTrax · Complete Member Journey &amp; Team Handoff</title>
+<style>
+@font-face {
+  font-family: "Inter";
+  src: url("assets/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --bg: #F5F4FA;
+  --card: #FFFFFF;
+  --soft: #F8F7FC;
+  --ink: #0F172A;
+  --muted: #475569;
+  --line: #E2E0EE;
+  --purple: #630ED4;
+  --purple-deep: #2A0A6E;
+  --purple-soft: #EFEAFB;
+  --gold: #FBCC34;
+  --green: #047857;
+  --green-soft: #D1FAE5;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(245, 244, 250, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  flex: none;
+}
+.brand-mark {
+  background: #2A0A6E;
+  padding: 4px 7px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+}
+.brand-mark img { height: 18px; width: auto; display: block; }
+.nav-tabs { display: flex; gap: 5px; flex-wrap: nowrap; }
+.nav-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 10px 11px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-tab.is-active { background: var(--purple-deep); color: #fff; border-color: var(--purple-deep); }
+
+.wrap {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 14px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero {
+  background-color: #2A0A6E;
+  background-image: linear-gradient(145deg, #2A0A6E 0%, #4A14A8 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 18px 18px;
+  box-shadow: 0 18px 42px rgba(42, 10, 110, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.hero-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero h1 {
+  margin: 2px 0 0;
+  font-size: 24px;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.88);
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.hstat {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.hstat b { display: block; font-size: 24px; font-weight: 850; color: var(--gold); line-height: 1.05; }
+.hstat span { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.88); }
+.cta-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+.btn--gold { background: var(--gold); color: #160A36; }
+.btn--ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+/* Video Explainer Card */
+.video-card {
+  background: #140B29;
+  color: #fff;
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 18px 42px rgba(20, 11, 41, 0.22);
+}
+.video-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.video-head-play {
+  appearance: none;
+  border: 1.5px solid #FBCC34;
+  background-color: #FBCC34;
+  color: #160A36;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+.video-top-txt span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.video-top-txt strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #fff;
+}
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #080412;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.video-poster-btn {
+  appearance: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+  background: #F5F3FB;
+}
+.video-poster-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.video-play-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.video-play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #1B074B;
+  color: #FBCC34;
+  border: 1.5px solid #FBCC34;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 850;
+  box-shadow: 0 10px 28px rgba(10, 4, 28, 0.32);
+}
+.video-dur-pill {
+  background-color: #160A36;
+  color: #FFFFFF;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: contain;
+  background: #080412;
+}
+.video-frame.is-playing .video-poster-btn { display: none; }
+.video-frame.is-playing video { display: block; }
+.video-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.video-cap {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.4;
+}
+
+/* Live Slide Viewer */
+.stage-card {
+  background: #140B29;
+  color: #fff;
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 18px 42px rgba(20, 11, 41, 0.2);
+}
+.stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stage-meta {
+  min-width: 0;
+  flex: 1;
+}
+.stage-idx {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--gold);
+}
+.stage-meta strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+}
+.stage-btns { display: flex; gap: 6px; flex: none; }
+.sbtn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.frame-16x9 {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #090516;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.frame-16x9 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: pre-line;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--purple);
+}
+.card h2, .card h3 { margin: 2px 0 0; font-size: 17px; font-weight: 850; letter-spacing: -0.02em; }
+.muted { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 680px) {
+  .thumb-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.thumb-card {
+  appearance: none;
+  border: 1.5px solid var(--line);
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 7px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.thumb-card.is-current { border-color: var(--purple); background: #F1EBFF; }
+.thumb-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #140B29;
+}
+.thumb-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-cap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink); }
+.thumb-cap b {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: normal;
+}
+.pill--ink { background: var(--ink); color: #fff; }
+.pill--purple { background: var(--purple-soft); color: var(--purple); }
+.pill--soft { background: #ECEAF4; color: #334155; }
+.pill--green { background: var(--green-soft); color: var(--green); }
+.pill--gold { background: var(--gold); color: #160A36; }
+
+.copy-btn, .dl-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 10px;
+  min-height: 44px;
+  min-width: 56px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dl-btn { background: var(--purple-deep); color: #fff; border-color: var(--purple-deep); }
+.copy-btn.is-copied { background: var(--green); color: #fff; border-color: var(--green); }
+
+.stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.em-item, .tok-item, .rule-item {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.tok-item.is-new { background: #FEFCE8; border-color: #FACC15; }
+.tok-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tok-top code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--purple-deep);
+  overflow-wrap: anywhere;
+}
+.em-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.em-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.em-item strong, .rule-item strong { font-size: 14px; }
+.em-item p, .tok-item p, .rule-item p { margin: 0; font-size: 13px; color: var(--muted); }
+.em-det summary { font-size: 13px; font-weight: 750; color: var(--purple); cursor: pointer; padding: 6px 0; }
+.em-pre {
+  margin: 8px 0 0;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.48;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ol-clean {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.covers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 620px) {
+  .covers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.cover-card {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cover-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #140B29;
+}
+.cover-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cover-foot strong { font-size: 13.5px; }
+
+.panel { display: none; flex-direction: column; gap: 14px; }
+.panel.is-active { display: flex; }
+
+.vtabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.vtab {
+  appearance: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.vtab.is-active {
+  background-color: #FBCC34;
+  border-color: #FBCC34;
+  color: #160A36;
+}
+.map-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #140638;
+  border: 1.5px solid var(--line);
+}
+.map-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 520px) {
+  .cta-row { grid-template-columns: 1fr; }
+  .topbar-in { padding: 8px 10px; gap: 5px; }
+  .brand span:last-child { display: none; }
+  .nav-tabs { gap: 4px; }
+  .nav-tab { padding: 10px 8px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark"><img src="assets/ht-mark.png" alt="HelmTrax"></span>
+      <span>HelmTrax</span>
+    </div>
+    <nav class="nav-tabs" aria-label="Handoff sections">
+      <button type="button" class="nav-tab is-active" data-tab="overview">Overview</button>
+      <button type="button" class="nav-tab" data-tab="map">Map</button>
+      <button type="button" class="nav-tab" data-tab="emails">Emails</button>
+      <button type="button" class="nav-tab" data-tab="spec">Spec</button>
+      <button type="button" class="nav-tab" data-tab="covers">Covers</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="hero-kicker">The Great Discovery · Dev Handoff Kit</div>
+      <h1>7-Step HelmTrax Funnel</h1>
+      <p class="hero-sub">Led by Alex Hitt (assigned by Tim Taylor) · Ready for Robert's team to add to HelmTrax.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>7</b><span>Setup Steps</span></div>
+      <div class="hstat"><b>8</b><span>Ready Emails</span></div>
+      <div class="hstat"><b>1</b><span>New Token</span></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--gold" href="deck.html">Open 12-Slide Deck ↗</a>
+      <button type="button" class="btn btn--ghost" data-copy="# Share HelmTrax — Development Handoff Kit (7-Step Duplication Funnel)
+
+**Prepared by:** Alex Hitt, VP of Marketing (Assigned Journey Implementation Lead), The Great Discovery · **Date:** 2026-12-17
+**Scope:** **7 Onboarding Steps · 8 Ready Emails · 1 New Token** — ready for Robert Proctor&#x27;s team to add directly to the current HelmTrax site (zero new TGD webhooks required for Phase 1).
+
+## Project Context
+
+Tim Taylor assigned Alex Hitt to lead the HelmTrax onboarding journey implementation. Our goal is turning HelmTrax&#x27;s existing onboarding into a self-perpetuating system of duplication through a 7-step onboarding flow backed by automated rescue, upgrade, and contact follow-up emails. Everything is mapped out and written inside this Development Handoff Kit for Robert Proctor&#x27;s team to add directly to the current HelmTrax site.
+
+---
+
+## Implementation Roadmap
+
+### Phase 1 — Immediate (Target Thu–Fri, Dec 17–18 · ~3–4 hrs · Zero New TGD Webhooks)
+
+1. Attach the 4 HelmTrax setup video cover images to their respective in-app video pages (included in Covers tab + email attachments).
+2. Add 1 new merge token — {{member_username}} — to the Step 7 invite editor (never falling back to tgd1).
+3. Activate Step 7 (&#x27;Share HelmTrax&#x27;) with Email 3A, 1–25 Free top-contact picker (50–100+ on Starter+), and live 3-link preview.
+4. Load Emails 1A, 1B, and 1C into the existing Incomplete Setup Journey pointing to member-admin/setup and evergreen thegreatdiscovery.com/calendar.
+5. Alex runs a quick live test signup across an active account as soon as Phase 1 is live.
+
+### Phase 2 — Follow-Up (Dec 18–23 · Ahead of Holiday Break)
+
+1. Michael (TGD) mounts the Step 2 welcome page with a one-click Upward SSO setup button and confirms upgrade billing sync between thegreatdiscovery.com/helmtrax and HelmTrax.
+2. Robert &amp; Saim enable Flow 2 paid upgrade emails (2A–2B after Step 7) and Flow 3 automated follow-up (3B–3C active on Starter+, previewed as an upgrade unlock on Free).
+3. Suppress Weekly Engagement Score emails during Days 0–6 so new members get a clean Week-1 onboarding experience.
+4. Optional polish before the holiday break (Dec 25–27 / Jan 1–3): cross-tenant auto-exit when a prospect signs up + optional 1-email checkout nudge + standalone Jan 12 pricing broadcast.
+
+## The 5 Merge Tokens (4 Already Live · Only 1 New)
+
+| Token | Status | Exact Use |
+|---|---|---|
+| `{{recipient_first_name}}` | **Live** | Greeting across all 3 flows (fallback: there). |
+| `{{member_first_name}}` | **Live** | Member sign-off on Flow 3 contact emails. |
+| `{{member_bio_url}}` | **Live** | Member profile page on Flow 3 (verified in Step 7 live preview). |
+| `{{scheduling_link}}` | **Live** | Member booking calendar link on Flow 3 (verified in Step 7 live preview). |
+| `{{member_username}}` | **ADD (ONLY 1 NEW)** | Powers referral funnel (?affiliate={{member_username}}) and member calendar link. Never fall back to tgd1. |
+
+## Operating Rules &amp; Quick Checks
+
+- **Step 7 Viral Completion Gate (1–25 Free / 50–100+ Starter+):** Account setup stays incomplete until Step 7 (&#x27;Share HelmTrax&#x27;) sends. Free accounts pick 1–25 top contacts (fitting the 25/day Free send limit cleanly); 50–100+ bulk sends unlock on Starter ($25/mo).
+- **Evergreen Destinations &amp; Billing Sync Check:** Company setup emails link to direct HelmTrax Setup (thegreatdiscovery.page/member-admin/setup) and our evergreen events page (thegreatdiscovery.com/calendar). Paid upgrade buttons point to thegreatdiscovery.com/helmtrax — please confirm with Michael that TGD checkout and HelmTrax billing stay cleanly synced for affiliate commissions.
+- **Clean Week-1 Member Inbox (Phase 2):** Suppress Weekly Engagement Score emails during Days 0–6 after signup so new members only receive Flow 1 / Flow 2 during their first week. All member-facing journey copy uses &#x27;HelmTrax from The Great Discovery&#x27; exclusively.
+- **Confirm Current Step 7 Build Status:** If your team already started building Step 7 after our Dec 9 note, just plug in the final Email 3A copy, 1–25 Free contact limit, live 3-link preview, and {{member_username}} token below.
+
+## The 3 Automated Flows &amp; 8 Emails
+
+### Flow 1: Finish Setup (Phase 1 · Immediate (Target Thu–Fri, Dec 17–18))
+- **Direction:** Platform -&gt; New Free Member
+- **Trigger:** New member creates a free HelmTrax account (plugs into the existing Incomplete Setup Journey).
+- **Exit rule:** Stops automatically the moment setup_completed == true (Step 7 sent).
+  - **Email 1A (Right Away (T+0)):** `Your free HelmTrax account is ready` — Launch guided setup (~10 min) or pick a live training on the TGD Calendar.
+  - **Email 1B (Day +1 (24 Hours)):** `Need a quick hand finishing HelmTrax setup?` — Clears the two most common stalls (email/calendar consent reassurance + booking link) + TGD Calendar.
+  - **Email 1C (Day +4):** `Want to set up HelmTrax live with us?` — Evergreen live-setup rescue pointing directly to the TGD Events Calendar.
+
+### Flow 2: Upgrade to Paid (Phase 2 · Follow-Up (Dec 18–23))
+- **Direction:** Platform -&gt; Member Who Completed Setup (Still Free)
+- **Trigger:** setup_completed == true AND plan == free.
+- **Exit rule:** Stops automatically as soon as the member upgrades to Starter, Deluxe, or Pro.
+  - **Email 2A (+1 Hour after Step 7):** `Your invites are out: put follow-up on autopilot` — Clear Free vs. Starter ($25/mo) bridge — Starter unlocks automated follow-up journeys and unlimited bookings.
+  - **Email 2B (Day +4 after Step 7):** `Compare HelmTrax Starter, Deluxe, and Pro` — Clean pre-launch tier comparison ($25 / $39 / $49) pointing to thegreatdiscovery.com/helmtrax.
+
+### Flow 3: Share &amp; Follow Up (3A Phase 1 · 3B–3C Phase 2 (Starter+))
+- **Direction:** Member&#x27;s HelmTrax CRM -&gt; Their Imported Contacts
+- **Trigger:** Step 7 send (3A sends immediately on Free up to 25 contacts; 3B &amp; 3C auto-run on Starter+ and preview as an upgrade feature on Free).
+- **Exit rule:** When a contact creates a free account, they enter Flow 1 -&gt; Flow 2 automatically. Includes a polite skip line until cross-tenant auto-exit activates in Phase 2.
+  - **Email 3A (Step 7 Immediate (Free + Paid)):** `A free tool I am using` — Pre-written peer invite carrying all 3 member links: affiliate funnel, profile page, booking link.
+  - **Email 3B (Day +3 (Starter+ Auto / Free Preview)):** `Quick follow-up on that free tool + live walkthroughs` — All 3 member links + member-attributed TGD Live Calendar (?affiliate={{member_username}}).
+  - **Email 3C (Day +7 (Starter+ Auto / Free Preview)):** `Leaving my links here anytime you need them` — Friendly, zero-pressure final follow-up carrying all 3 member links.
+
+## Optional Standalone Add-Ons (Outside Evergreen Drips)
+
+- **Standalone 1-Time Broadcast (Jan 12 — Outside Evergreen Drips)** — *Schedule separately once leadership confirms the Jan 15 pre-launch cutoff date* (`Three days left for HelmTrax pre-launch monthly pricing`)
+- **Optional Phase 2 Checkout Reminder (1 Email Max)** — *Enable only if TGD wires a checkout.started webhook (suppressed if Flow 1 emailed within 12h)* (`Your HelmTrax upgrade is waiting whenever you are ready`)
+">Copy 1-Page Dev Spec</button>
+    </div>
+  </section>
+
+  <!-- TAB 1: DUAL VIDEO PLAYER (47s SUMMARY + 90s MERMAID CHART WALKTHROUGH) + 12-SLIDE VIEWER -->
+  <section class="panel is-active" data-panel="overview">
+    <div class="video-card">
+      <div class="video-head-bar">
+        <div class="video-top-txt">
+          <span id="vKicker">Start Here · 47-Second Executive Summary</span>
+          <strong id="vHeading">Watch the Development Handoff Overview</strong>
+        </div>
+        <button type="button" class="video-head-play" id="playExplainerTop">▶ Play (0:47)</button>
+      </div>
+      <div class="vtabs" role="tablist" aria-label="Choose walkthrough video">
+        <button type="button" class="vtab is-active" data-vkey="summary">1. 47s Exec Summary</button>
+        <button type="button" class="vtab" data-vkey="walkthrough">2. 90s Chart Walkthrough</button>
+      </div>
+      <div class="video-frame" id="videoFrame">
+        <button type="button" class="video-poster-btn" id="playExplainer" aria-label="Play selected Share HelmTrax walkthrough video">
+          <img id="vPosterImg" src="assets/explainer-poster.jpg" alt="Share HelmTrax overview video preview">
+          <span class="video-play-bar">
+            <span class="video-play-pill" id="vPlayPill">▶ Play Overview</span>
+            <span class="video-dur-pill" id="vDurPill">0:47 · Narrated</span>
+          </span>
+        </button>
+        <video id="explainerVideo" controls playsinline preload="none" poster="assets/explainer-poster.jpg">
+          <source id="vSource" src="assets/share-helmtrax-45s.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-foot">
+        <p class="video-cap" id="vCap">Explains our 7-step duplication goal, all 8 emails, and Phase 1 / Phase 2 implementation on HelmTrax.</p>
+        <a class="sbtn" id="vDownload" href="assets/share-helmtrax-45s.mp4" download="Share-HelmTrax-Dev-Handoff-Overview.mp4">MP4 ↓</a>
+      </div>
+    </div>
+
+    <div class="stage-card">
+      <div class="stage-bar">
+        <div class="stage-meta">
+          <span class="stage-idx" id="stageIdx">Slide 1 of 12</span>
+          <strong id="stageTitle">Development Handoff Kit</strong>
+        </div>
+        <div class="stage-btns">
+          <button type="button" class="sbtn" id="hubPrev" aria-label="Previous slide">←</button>
+          <button type="button" class="sbtn" id="hubNext" aria-label="Next slide">→</button>
+          <a class="sbtn" id="hubOpen" href="deck.html#slide-1">Fullscreen ↗</a>
+        </div>
+      </div>
+      <div class="frame-16x9">
+        <img id="stageImg" src="slides/slide_01.png" alt="Slide 1 preview">
+      </div>
+      <p class="stage-note" id="stageNote"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">Tap Any Slide to Preview</span>
+          <h2>All 12 Presentation Slides</h2>
+        </div>
+        <span class="pill pill--green">16:9 Deck</span>
+      </div>
+      <div class="thumb-grid" id="thumbGrid"><button type="button" class="thumb-card is-current" data-go="0">
+          <div class="thumb-frame"><img src="slides/slide_01.png" alt="Slide 1: Development Handoff Kit" loading="lazy"></div>
+          <div class="thumb-cap"><b>1</b><span>Development Handoff Kit</span></div>
+        </button><button type="button" class="thumb-card" data-go="1">
+          <div class="thumb-frame"><img src="slides/slide_02.png" alt="Slide 2: Self-Perpetuating Duplication" loading="lazy"></div>
+          <div class="thumb-cap"><b>2</b><span>Self-Perpetuating Duplication</span></div>
+        </button><button type="button" class="thumb-card" data-go="2">
+          <div class="thumb-frame"><img src="slides/slide_03.png" alt="Slide 3: Four Steps. One Loop." loading="lazy"></div>
+          <div class="thumb-cap"><b>3</b><span>Four Steps. One Loop.</span></div>
+        </button><button type="button" class="thumb-card" data-go="3">
+          <div class="thumb-frame"><img src="slides/slide_04.png" alt="Slide 4: Complete Screenshot Journey Map" loading="lazy"></div>
+          <div class="thumb-cap"><b>4</b><span>Complete Screenshot Journey Map</span></div>
+        </button><button type="button" class="thumb-card" data-go="4">
+          <div class="thumb-frame"><img src="slides/slide_05.png" alt="Slide 5: Every Live Screen in Order" loading="lazy"></div>
+          <div class="thumb-cap"><b>5</b><span>Every Live Screen in Order</span></div>
+        </button><button type="button" class="thumb-card" data-go="5">
+          <div class="thumb-frame"><img src="slides/slide_06.png" alt="Slide 6: Flow 1: Finish Setup" loading="lazy"></div>
+          <div class="thumb-cap"><b>6</b><span>Flow 1: Finish Setup</span></div>
+        </button><button type="button" class="thumb-card" data-go="6">
+          <div class="thumb-frame"><img src="slides/slide_07.png" alt="Slide 7: Step 7: Share HelmTrax" loading="lazy"></div>
+          <div class="thumb-cap"><b>7</b><span>Step 7: Share HelmTrax</span></div>
+        </button><button type="button" class="thumb-card" data-go="7">
+          <div class="thumb-frame"><img src="slides/slide_08.png" alt="Slide 8: Flow 2: Paid Upgrade" loading="lazy"></div>
+          <div class="thumb-cap"><b>8</b><span>Flow 2: Paid Upgrade</span></div>
+        </button><button type="button" class="thumb-card" data-go="8">
+          <div class="thumb-frame"><img src="slides/slide_09.png" alt="Slide 9: Flow 3: 3-Link Follow-Up" loading="lazy"></div>
+          <div class="thumb-cap"><b>9</b><span>Flow 3: 3-Link Follow-Up</span></div>
+        </button><button type="button" class="thumb-card" data-go="9">
+          <div class="thumb-frame"><img src="slides/slide_10.png" alt="Slide 10: Tokens &amp; Operating Rules" loading="lazy"></div>
+          <div class="thumb-cap"><b>10</b><span>Tokens &amp; Operating Rules</span></div>
+        </button><button type="button" class="thumb-card" data-go="10">
+          <div class="thumb-frame"><img src="slides/slide_11.png" alt="Slide 11: Two-Phase Launch Roadmap" loading="lazy"></div>
+          <div class="thumb-cap"><b>11</b><span>Two-Phase Launch Roadmap</span></div>
+        </button><button type="button" class="thumb-card" data-go="11">
+          <div class="thumb-frame"><img src="slides/slide_12.png" alt="Slide 12: Ready for Your Dev Team" loading="lazy"></div>
+          <div class="thumb-cap"><b>12</b><span>Ready for Your Dev Team</span></div>
+        </button></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: COMPLETE SCREENSHOT MERMAID JOURNEY MAP + 90-SEC VISUAL WALKTHROUGH -->
+  <section class="panel" data-panel="map">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">Visual Record · Mermaid Screenshot Blueprint</span>
+          <h2>Complete 7-Step Screenshot Journey Map</h2>
+        </div>
+        <a class="dl-btn" href="assets/journey-map-full.jpg" target="_blank" rel="noopener">Full Size ↗</a>
+      </div>
+      <p class="muted">Every live screen, decision branch, rescue email loop, paid upgrade path, and self-perpetuating duplication loop mapped in one blueprint.</p>
+      <div class="map-img-wrap">
+        <img src="assets/journey-map-full.jpg" alt="Complete 7-Step Share HelmTrax Screenshot Journey Map">
+      </div>
+      <div class="em-top" style="margin-top:4px;">
+        <button type="button" class="dl-btn" id="jumpWalkthrough">▶ Watch 90-Sec Chart Walkthrough</button>
+        <button type="button" class="copy-btn" data-copy="flowchart LR
+    S1[&quot;1. Free Funnel Entry\n(Live: thegreatdiscovery.com/funnel/helmtrax)\n?affiliate={{member_username}} locked&quot;]
+    S2[&quot;2. Welcome &amp; SSO Handoff\n(Phase 2: One-Click Upward SSO\nredirect -&gt; member-admin/setup)&quot;]
+    S3[&quot;3. Guided Setup (Steps 1-6)\n(Live: Profile, Email, Booking, Top Contacts\n+ 4 Short Setup Videos w/ Covers)&quot;]
+    D1{&quot;Finished\nStep 7?&quot;}
+    S4[&quot;4. Flow 1: 3 Rescue Emails (Phase 1)\n1A (T+0) · 1B (Day 1) · 1C (Day 4)\n-&gt; Setup or Live thegreatdiscovery.com/calendar\n(Stops automatically on Step 7)&quot;]
+    S5[&quot;5. Step 7: Share HelmTrax (Phase 1 Viral Gate)\n1-25 Free Top Contacts · Email 3A\n3 Links: Referral Funnel + Profile + Booking\n1 New Token: {{member_username}}&quot;]
+    D2{&quot;Paid\nPlan?&quot;}
+    S6[&quot;6. Flow 2: Paid Upgrade (Phase 2)\n2A (+1 hr) · 2B (Day 4)\n-&gt; thegreatdiscovery.com/helmtrax\nStarter $25 · Deluxe $39 · Pro $49&quot;]
+    S7[&quot;7. Flow 3: Contact Autopilot (Phase 2)\n3B (Day 3 + ?affiliate Calendar) · 3C (Day 7)\nAll 3 member links on every send&quot;]
+
+    S1 --&gt; S2 --&gt; S3 --&gt; D1
+    D1 -- &quot;No (Stalled)&quot; --&gt; S4
+    S4 -. &quot;Returns to finish&quot; .-&gt; S3
+    D1 -- &quot;Yes&quot; --&gt; S5 --&gt; D2
+    D2 -- &quot;Still Free&quot; --&gt; S6
+    S6 -- &quot;Upgrades&quot; --&gt; S7
+    D2 -- &quot;Starter+&quot; --&gt; S7
+    S7 == &quot;Self-Perpetuating Duplication Loop\nContacts click ?affiliate={{member_username}}&quot; ==&gt; S1
+">Copy Mermaid Code</button>
+      </div>
+      <details class="em-det">
+        <summary>View raw Mermaid flowchart source (.mmd)</summary>
+        <pre class="em-pre">flowchart LR
+    S1[&quot;1. Free Funnel Entry\n(Live: thegreatdiscovery.com/funnel/helmtrax)\n?affiliate={{member_username}} locked&quot;]
+    S2[&quot;2. Welcome &amp; SSO Handoff\n(Phase 2: One-Click Upward SSO\nredirect -&gt; member-admin/setup)&quot;]
+    S3[&quot;3. Guided Setup (Steps 1-6)\n(Live: Profile, Email, Booking, Top Contacts\n+ 4 Short Setup Videos w/ Covers)&quot;]
+    D1{&quot;Finished\nStep 7?&quot;}
+    S4[&quot;4. Flow 1: 3 Rescue Emails (Phase 1)\n1A (T+0) · 1B (Day 1) · 1C (Day 4)\n-&gt; Setup or Live thegreatdiscovery.com/calendar\n(Stops automatically on Step 7)&quot;]
+    S5[&quot;5. Step 7: Share HelmTrax (Phase 1 Viral Gate)\n1-25 Free Top Contacts · Email 3A\n3 Links: Referral Funnel + Profile + Booking\n1 New Token: {{member_username}}&quot;]
+    D2{&quot;Paid\nPlan?&quot;}
+    S6[&quot;6. Flow 2: Paid Upgrade (Phase 2)\n2A (+1 hr) · 2B (Day 4)\n-&gt; thegreatdiscovery.com/helmtrax\nStarter $25 · Deluxe $39 · Pro $49&quot;]
+    S7[&quot;7. Flow 3: Contact Autopilot (Phase 2)\n3B (Day 3 + ?affiliate Calendar) · 3C (Day 7)\nAll 3 member links on every send&quot;]
+
+    S1 --&gt; S2 --&gt; S3 --&gt; D1
+    D1 -- &quot;No (Stalled)&quot; --&gt; S4
+    S4 -. &quot;Returns to finish&quot; .-&gt; S3
+    D1 -- &quot;Yes&quot; --&gt; S5 --&gt; D2
+    D2 -- &quot;Still Free&quot; --&gt; S6
+    S6 -- &quot;Upgrades&quot; --&gt; S7
+    D2 -- &quot;Starter+&quot; --&gt; S7
+    S7 == &quot;Self-Perpetuating Duplication Loop\nContacts click ?affiliate={{member_username}}&quot; ==&gt; S1
+</pre>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">Screen-by-Screen Reference</span>
+          <h2>All 7 Funnel Stages Screenshotted</h2>
+        </div>
+        <span class="pill pill--purple">7 Stages</span>
+      </div>
+      <div class="covers-grid"><div class="cover-card">
+          <div class="cover-img"><img src="assets/stages/s1-funnel.jpg" alt="Free Funnel Entry" loading="lazy"></div>
+          <div class="em-top"><span class="pill pill--ink">Stage 1</span><span class="pill pill--green">Live on TGD</span></div>
+          <strong style="font-size:14.5px;">Free Funnel Entry</strong>
+          <p class="muted" style="font-size:12.5px;">thegreatdiscovery.com/funnel/helmtrax — Prospects register free with sponsor ?affiliate= locked in.</p>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/stages/s2-welcome.jpg" alt="Welcome &amp; SSO Handoff" loading="lazy"></div>
+          <div class="em-top"><span class="pill pill--ink">Stage 2</span><span class="pill pill--purple">Phase 2 SSO</span></div>
+          <strong style="font-size:14.5px;">Welcome &amp; SSO Handoff</strong>
+          <p class="muted" style="font-size:12.5px;">Post-signup handoff straight into member-admin/setup (one-click Upward SSO in Phase 2).</p>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/stages/s3-setup.jpg" alt="Guided Setup (Steps 1–6)" loading="lazy"></div>
+          <div class="em-top"><span class="pill pill--ink">Stage 3</span><span class="pill pill--green">HelmTrax Live</span></div>
+          <strong style="font-size:14.5px;">Guided Setup (Steps 1–6)</strong>
+          <p class="muted" style="font-size:12.5px;">Existing 6 setup basics (Profile, Email, Booking, Top Contacts) paired with 4 setup videos &amp; covers.</p>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/stages/s4-calendar.jpg" alt="3 Rescue Emails + Live Calendar" loading="lazy"></div>
+          <div class="em-top"><span class="pill pill--ink">Stage 4</span><span class="pill pill--gold">Flow 1 · Phase 1</span></div>
+          <strong style="font-size:14.5px;">3 Rescue Emails + Live Calendar</strong>
+          <p class="muted" style="font-size:12.5px;">Emails 1A (T+0), 1B (Day 1), 1C (Day 4) catch stalled accounts via Setup or live thegreatdiscovery.com/calendar. Stops on Step 7.</p>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/stages/s5-step7.png" alt="Step 7: Share HelmTrax (Email 3A)" loading="lazy"></div>
+          <div class="em-top"><span class="pill pill--ink">Stage 5</span><span class="pill pill--gold">Viral Gate · Phase 1</span></div>
+          <strong style="font-size:14.5px;">Step 7: Share HelmTrax (Email 3A)</strong>
+          <p class="muted" style="font-size:12.5px;">Required final setup step: 1–25 Free top contacts (50–100+ Starter+), 3 personal links, 1 new token {{member_username}}.</p>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/stages/s6-pricing.jpg" alt="Paid Upgrade Bridge (2A–2B)" loading="lazy"></div>
+          <div class="em-top"><span class="pill pill--ink">Stage 6</span><span class="pill pill--purple">Flow 2 · Phase 2</span></div>
+          <strong style="font-size:14.5px;">Paid Upgrade Bridge (2A–2B)</strong>
+          <p class="muted" style="font-size:12.5px;">+1 hr and Day 4 emails route active free users to thegreatdiscovery.com/helmtrax ($25 / $39 / $49). Stops on upgrade.</p>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/stages/s7-followup.png" alt="Contact Autopilot &amp; Loop Return" loading="lazy"></div>
+          <div class="em-top"><span class="pill pill--ink">Stage 7</span><span class="pill pill--purple">Flow 3 · Phase 2</span></div>
+          <strong style="font-size:14.5px;">Contact Autopilot &amp; Loop Return</strong>
+          <p class="muted" style="font-size:12.5px;">Starter+ automates Day 3 (3B + ?affiliate Calendar) &amp; Day 7 (3C). Invited contacts click through to Stage 1, repeating the loop.</p>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ALL 8 COPY-PASTE EMAILS -->
+  <section class="panel" data-panel="emails">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">Ready to Paste Into HelmTrax</span>
+          <h2>All 8 Automated Emails</h2>
+        </div>
+        <button type="button" class="copy-btn" data-copy="# Share HelmTrax — Complete 8-Email Copy Pack
+
+**Prepared by:** Alex Hitt, VP of Marketing (Assigned Journey Implementation Lead), The Great Discovery · **Date:** 2026-12-17
+
+Every email below is ready to copy-paste directly into HelmTrax Journeys and the Step 7 editor.
+- Company emails link to `https://thegreatdiscovery.page/member-admin/setup`, `https://thegreatdiscovery.com/calendar`, and `https://thegreatdiscovery.com/helmtrax`.
+- Member contact emails (Flow 3) include all 3 personal links: affiliate funnel (`?affiliate={{member_username}}`), profile page (`{{member_bio_url}}`), and booking link (`{{scheduling_link}}`).
+
+---
+
+## Flow 1 — Finish Setup (Phase 1 · Immediate (Target Thu–Fri, Dec 17–18))
+- **Direction:** Platform -&gt; New Free Member
+- **Trigger:** New member creates a free HelmTrax account (plugs into the existing Incomplete Setup Journey).
+- **Stop / Exit:** Stops automatically the moment setup_completed == true (Step 7 sent).
+
+### Email 1A — Right Away (T+0)
+**Subject:** `Your free HelmTrax account is ready`
+
+```text
+Hi {{recipient_first_name}},
+
+Welcome to HelmTrax from The Great Discovery. Your free workspace is ready.
+
+Finish your setup in about 10 minutes right here:
+https://thegreatdiscovery.page/member-admin/setup
+
+Inside Setup Progress you will:
+- Turn on your profile page so people have one link to your work
+- Connect your email and calendar so bookings never double up
+- Turn on your booking link
+- Pull in your closest contacts and finish Step 7
+
+Prefer to walk through it live with us? Find our upcoming live HelmTrax training sessions on The Great Discovery calendar:
+https://thegreatdiscovery.com/calendar
+
+See you inside,
+The Great Discovery Team
+```
+
+### Email 1B — Day +1 (24 Hours)
+**Subject:** `Need a quick hand finishing HelmTrax setup?`
+
+```text
+Hi {{recipient_first_name}},
+
+Most people pause in one of two places when setting up a new system: connecting email and calendar, or turning on a booking link.
+
+When you connect Gmail or Microsoft inside HelmTrax, we take safe, approved actions to keep your contacts and schedule organized on your behalf. You stay in control and can disconnect anytime.
+
+Pick up right where you left off here:
+https://thegreatdiscovery.page/member-admin/setup
+
+Or skip doing it alone and join a live HelmTrax setup session from our events calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team
+```
+
+### Email 1C — Day +4
+**Subject:** `Want to set up HelmTrax live with us?`
+
+```text
+Hi {{recipient_first_name}},
+
+If you have not had time to finish your free HelmTrax setup yet, come knock it out live on one of our upcoming training sessions.
+
+View upcoming live HelmTrax sessions and add one to your calendar here:
+https://thegreatdiscovery.com/calendar
+
+In one short session you can leave with a live profile page, a working booking link, and your closest contacts organized in your CRM.
+
+Want to finish on your own right now? Open your setup checklist here:
+https://thegreatdiscovery.page/member-admin/setup
+
+The Great Discovery Team
+```
+
+## Flow 2 — Upgrade to Paid (Phase 2 · Follow-Up (Dec 18–23))
+- **Direction:** Platform -&gt; Member Who Completed Setup (Still Free)
+- **Trigger:** setup_completed == true AND plan == free.
+- **Stop / Exit:** Stops automatically as soon as the member upgrades to Starter, Deluxe, or Pro.
+
+### Email 2A — +1 Hour after Step 7
+**Subject:** `Your invites are out: put follow-up on autopilot`
+
+```text
+Hi {{recipient_first_name}},
+
+Your HelmTrax setup is complete and your first invites are out.
+
+Here is the simple difference as replies start coming in:
+- On HelmTrax Free ($0), you send manually up to 25 emails a day (300/mo), with 1 active booking event and no automated follow-up journeys.
+- On HelmTrax Starter ($25/mo pre-launch monthly rate), you unlock automated Email Campaigns and Journeys (1,000 emails/mo) so your contacts get timed follow-ups automatically, plus unlimited active booking events, workflows, 25,000 contacts, and 90-day analytics.
+
+Lock in pre-launch monthly pricing while it is open:
+https://thegreatdiscovery.com/helmtrax
+
+Want to see automated Journeys walked through live? Check upcoming sessions on the TGD calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team
+```
+
+### Email 2B — Day +4 after Step 7
+**Subject:** `Compare HelmTrax Starter, Deluxe, and Pro`
+
+```text
+Hi {{recipient_first_name}},
+
+When you are ready to reach more than 25 contacts a day or put follow-up on autopilot, here is what each paid HelmTrax plan adds while pre-launch monthly pricing is open:
+
+- Starter ($25/mo): Automated Email Campaigns and Journeys (1,000 emails/mo), unlimited active booking events and workflows, 25,000 contacts, 50 GB video and 50 GB file storage.
+- Deluxe ($39/mo): Connect your own domain, remove platform branding, 50,000 contacts, 2,500 emails/mo, 250 GB storage, scheduled messages and AI summaries.
+- Pro ($49/mo): 100,000 contacts, 5,000 emails/mo, 500 GB storage, up to 3 account admins, all-time analytics, and priority support.
+
+Upgrade when you need more:
+https://thegreatdiscovery.com/helmtrax
+
+Bring any plan questions to a live HelmTrax session on our calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team
+```
+
+## Flow 3 — Share &amp; Follow Up (3A Phase 1 · 3B–3C Phase 2 (Starter+))
+- **Direction:** Member&#x27;s HelmTrax CRM -&gt; Their Imported Contacts
+- **Trigger:** Step 7 send (3A sends immediately on Free up to 25 contacts; 3B &amp; 3C auto-run on Starter+ and preview as an upgrade feature on Free).
+- **Stop / Exit:** When a contact creates a free account, they enter Flow 1 -&gt; Flow 2 automatically. Includes a polite skip line until cross-tenant auto-exit activates in Phase 2.
+
+### Email 3A — Step 7 Immediate (Free + Paid)
+**Subject:** `A free tool I am using`
+
+```text
+Hi {{recipient_first_name}},
+
+I just set up HelmTrax from The Great Discovery. It keeps track of my contacts, lets people book time with me, and puts everything I do behind one link, at no cost.
+
+I thought you might want to try it too. Create your free account here:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}
+```
+
+### Email 3B — Day +3 (Starter+ Auto / Free Preview)
+**Subject:** `Quick follow-up on that free tool + live walkthroughs`
+
+```text
+Hi {{recipient_first_name}},
+
+Sending one quick follow-up in case my last note got buried. (If you already set up your free account, skip this and grab a time on my calendar below if you want a quick walkthrough.)
+
+With HelmTrax from The Great Discovery, you can keep track of up to 5,000 contacts, build 5 websites, and share one booking link at no cost. And it already works with AI.
+
+Create your free account here:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+Want to see live walkthroughs and events first? Check out the live calendar here:
+https://thegreatdiscovery.com/calendar?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}
+```
+
+### Email 3C — Day +7 (Starter+ Auto / Free Preview)
+**Subject:** `Leaving my links here anytime you need them`
+
+```text
+Hi {{recipient_first_name}},
+
+Last quick note so I do not crowd your inbox. Leaving all three links in one spot if you want to cancel a few subscriptions later or test HelmTrax when you have 10 minutes.
+
+Create your free account anytime:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}
+```
+
+---
+
+## Optional Standalone Add-Ons (Outside Evergreen Drips)
+
+### Standalone 1-Time Broadcast (Jan 12 — Outside Evergreen Drips)
+- **When:** Schedule separately once leadership confirms the Jan 15 pre-launch cutoff date
+**Subject:** `Three days left for HelmTrax pre-launch monthly pricing`
+
+```text
+Hi {{recipient_first_name}},
+
+Quick reminder before HelmTrax pre-launch rates adjust on January 15, 2027.
+
+Your Free workspace stays free with no card needed. If you plan to use automated Email Campaigns, Journeys, unlimited booking events, or your own domain this year, subscribing before January 15 locks in your pre-launch monthly rate for life:
+
+- Starter: $25/mo (moves to $39/mo on Jan 15)
+- Deluxe: $39/mo (moves to $59/mo on Jan 15)
+- Pro: $49/mo (moves to $79/mo on Jan 15)
+
+Review plans here:
+https://thegreatdiscovery.com/helmtrax
+
+The Great Discovery Team
+```
+
+### Optional Phase 2 Checkout Reminder (1 Email Max)
+- **When:** Enable only if TGD wires a checkout.started webhook (suppressed if Flow 1 emailed within 12h)
+**Subject:** `Your HelmTrax upgrade is waiting whenever you are ready`
+
+```text
+Hi {{recipient_first_name}},
+
+Looks like you stepped away before finishing your HelmTrax upgrade.
+
+Pre-launch monthly rates are still open with no long-term lock-in (Starter $25/mo, Deluxe $39/mo, Pro $49/mo). You can finish anytime here:
+https://thegreatdiscovery.com/helmtrax
+
+Have a question before upgrading? Check our live sessions on the TGD calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team
+```
+">Copy All 8</button>
+      </div>
+      <p class="muted">Company emails link to direct HelmTrax Setup, thegreatdiscovery.com/calendar, and thegreatdiscovery.com/helmtrax. Member emails include all 3 personal links plus ?affiliate={{member_username}}.</p>
+    </div>
+    <section class="card">
+              <div class="card-head">
+                <div>
+                  <span class="kicker">Flow 1 · Phase 1 · Immediate (Target Thu–Fri, Dec 17–18)</span>
+                  <h3>Finish Setup</h3>
+                </div>
+                <span class="pill pill--purple">3 emails</span>
+              </div>
+              <p class="muted"><strong>Trigger:</strong> New member creates a free HelmTrax account (plugs into the existing Incomplete Setup Journey).<br><strong>Exit:</strong> Stops automatically the moment setup_completed == true (Step 7 sent).</p>
+              <div class="stack"><div class="em-item">
+                  <div class="em-top">
+                    <div class="em-tags">
+                      <span class="pill pill--ink">Email 1A</span>
+                      <span class="pill pill--soft">Right Away (T+0)</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="Subject: Your free HelmTrax account is ready
+
+Hi {{recipient_first_name}},
+
+Welcome to HelmTrax from The Great Discovery. Your free workspace is ready.
+
+Finish your setup in about 10 minutes right here:
+https://thegreatdiscovery.page/member-admin/setup
+
+Inside Setup Progress you will:
+- Turn on your profile page so people have one link to your work
+- Connect your email and calendar so bookings never double up
+- Turn on your booking link
+- Pull in your closest contacts and finish Step 7
+
+Prefer to walk through it live with us? Find our upcoming live HelmTrax training sessions on The Great Discovery calendar:
+https://thegreatdiscovery.com/calendar
+
+See you inside,
+The Great Discovery Team">Copy</button>
+                  </div>
+                  <strong>Your free HelmTrax account is ready</strong>
+                  <p>Launch guided setup (~10 min) or pick a live training on the TGD Calendar.</p>
+                  <details class="em-det">
+                    <summary>Read exact email text</summary>
+                    <pre class="em-pre">Hi {{recipient_first_name}},
+
+Welcome to HelmTrax from The Great Discovery. Your free workspace is ready.
+
+Finish your setup in about 10 minutes right here:
+https://thegreatdiscovery.page/member-admin/setup
+
+Inside Setup Progress you will:
+- Turn on your profile page so people have one link to your work
+- Connect your email and calendar so bookings never double up
+- Turn on your booking link
+- Pull in your closest contacts and finish Step 7
+
+Prefer to walk through it live with us? Find our upcoming live HelmTrax training sessions on The Great Discovery calendar:
+https://thegreatdiscovery.com/calendar
+
+See you inside,
+The Great Discovery Team</pre>
+                  </details>
+                </div><div class="em-item">
+                  <div class="em-top">
+                    <div class="em-tags">
+                      <span class="pill pill--ink">Email 1B</span>
+                      <span class="pill pill--soft">Day +1 (24 Hours)</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="Subject: Need a quick hand finishing HelmTrax setup?
+
+Hi {{recipient_first_name}},
+
+Most people pause in one of two places when setting up a new system: connecting email and calendar, or turning on a booking link.
+
+When you connect Gmail or Microsoft inside HelmTrax, we take safe, approved actions to keep your contacts and schedule organized on your behalf. You stay in control and can disconnect anytime.
+
+Pick up right where you left off here:
+https://thegreatdiscovery.page/member-admin/setup
+
+Or skip doing it alone and join a live HelmTrax setup session from our events calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team">Copy</button>
+                  </div>
+                  <strong>Need a quick hand finishing HelmTrax setup?</strong>
+                  <p>Clears the two most common stalls (email/calendar consent reassurance + booking link) + TGD Calendar.</p>
+                  <details class="em-det">
+                    <summary>Read exact email text</summary>
+                    <pre class="em-pre">Hi {{recipient_first_name}},
+
+Most people pause in one of two places when setting up a new system: connecting email and calendar, or turning on a booking link.
+
+When you connect Gmail or Microsoft inside HelmTrax, we take safe, approved actions to keep your contacts and schedule organized on your behalf. You stay in control and can disconnect anytime.
+
+Pick up right where you left off here:
+https://thegreatdiscovery.page/member-admin/setup
+
+Or skip doing it alone and join a live HelmTrax setup session from our events calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team</pre>
+                  </details>
+                </div><div class="em-item">
+                  <div class="em-top">
+                    <div class="em-tags">
+                      <span class="pill pill--ink">Email 1C</span>
+                      <span class="pill pill--soft">Day +4</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="Subject: Want to set up HelmTrax live with us?
+
+Hi {{recipient_first_name}},
+
+If you have not had time to finish your free HelmTrax setup yet, come knock it out live on one of our upcoming training sessions.
+
+View upcoming live HelmTrax sessions and add one to your calendar here:
+https://thegreatdiscovery.com/calendar
+
+In one short session you can leave with a live profile page, a working booking link, and your closest contacts organized in your CRM.
+
+Want to finish on your own right now? Open your setup checklist here:
+https://thegreatdiscovery.page/member-admin/setup
+
+The Great Discovery Team">Copy</button>
+                  </div>
+                  <strong>Want to set up HelmTrax live with us?</strong>
+                  <p>Evergreen live-setup rescue pointing directly to the TGD Events Calendar.</p>
+                  <details class="em-det">
+                    <summary>Read exact email text</summary>
+                    <pre class="em-pre">Hi {{recipient_first_name}},
+
+If you have not had time to finish your free HelmTrax setup yet, come knock it out live on one of our upcoming training sessions.
+
+View upcoming live HelmTrax sessions and add one to your calendar here:
+https://thegreatdiscovery.com/calendar
+
+In one short session you can leave with a live profile page, a working booking link, and your closest contacts organized in your CRM.
+
+Want to finish on your own right now? Open your setup checklist here:
+https://thegreatdiscovery.page/member-admin/setup
+
+The Great Discovery Team</pre>
+                  </details>
+                </div></div>
+            </section><section class="card">
+              <div class="card-head">
+                <div>
+                  <span class="kicker">Flow 2 · Phase 2 · Follow-Up (Dec 18–23)</span>
+                  <h3>Upgrade to Paid</h3>
+                </div>
+                <span class="pill pill--purple">2 emails</span>
+              </div>
+              <p class="muted"><strong>Trigger:</strong> setup_completed == true AND plan == free.<br><strong>Exit:</strong> Stops automatically as soon as the member upgrades to Starter, Deluxe, or Pro.</p>
+              <div class="stack"><div class="em-item">
+                  <div class="em-top">
+                    <div class="em-tags">
+                      <span class="pill pill--ink">Email 2A</span>
+                      <span class="pill pill--soft">+1 Hour after Step 7</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="Subject: Your invites are out: put follow-up on autopilot
+
+Hi {{recipient_first_name}},
+
+Your HelmTrax setup is complete and your first invites are out.
+
+Here is the simple difference as replies start coming in:
+- On HelmTrax Free ($0), you send manually up to 25 emails a day (300/mo), with 1 active booking event and no automated follow-up journeys.
+- On HelmTrax Starter ($25/mo pre-launch monthly rate), you unlock automated Email Campaigns and Journeys (1,000 emails/mo) so your contacts get timed follow-ups automatically, plus unlimited active booking events, workflows, 25,000 contacts, and 90-day analytics.
+
+Lock in pre-launch monthly pricing while it is open:
+https://thegreatdiscovery.com/helmtrax
+
+Want to see automated Journeys walked through live? Check upcoming sessions on the TGD calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team">Copy</button>
+                  </div>
+                  <strong>Your invites are out: put follow-up on autopilot</strong>
+                  <p>Clear Free vs. Starter ($25/mo) bridge — Starter unlocks automated follow-up journeys and unlimited bookings.</p>
+                  <details class="em-det">
+                    <summary>Read exact email text</summary>
+                    <pre class="em-pre">Hi {{recipient_first_name}},
+
+Your HelmTrax setup is complete and your first invites are out.
+
+Here is the simple difference as replies start coming in:
+- On HelmTrax Free ($0), you send manually up to 25 emails a day (300/mo), with 1 active booking event and no automated follow-up journeys.
+- On HelmTrax Starter ($25/mo pre-launch monthly rate), you unlock automated Email Campaigns and Journeys (1,000 emails/mo) so your contacts get timed follow-ups automatically, plus unlimited active booking events, workflows, 25,000 contacts, and 90-day analytics.
+
+Lock in pre-launch monthly pricing while it is open:
+https://thegreatdiscovery.com/helmtrax
+
+Want to see automated Journeys walked through live? Check upcoming sessions on the TGD calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team</pre>
+                  </details>
+                </div><div class="em-item">
+                  <div class="em-top">
+                    <div class="em-tags">
+                      <span class="pill pill--ink">Email 2B</span>
+                      <span class="pill pill--soft">Day +4 after Step 7</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="Subject: Compare HelmTrax Starter, Deluxe, and Pro
+
+Hi {{recipient_first_name}},
+
+When you are ready to reach more than 25 contacts a day or put follow-up on autopilot, here is what each paid HelmTrax plan adds while pre-launch monthly pricing is open:
+
+- Starter ($25/mo): Automated Email Campaigns and Journeys (1,000 emails/mo), unlimited active booking events and workflows, 25,000 contacts, 50 GB video and 50 GB file storage.
+- Deluxe ($39/mo): Connect your own domain, remove platform branding, 50,000 contacts, 2,500 emails/mo, 250 GB storage, scheduled messages and AI summaries.
+- Pro ($49/mo): 100,000 contacts, 5,000 emails/mo, 500 GB storage, up to 3 account admins, all-time analytics, and priority support.
+
+Upgrade when you need more:
+https://thegreatdiscovery.com/helmtrax
+
+Bring any plan questions to a live HelmTrax session on our calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team">Copy</button>
+                  </div>
+                  <strong>Compare HelmTrax Starter, Deluxe, and Pro</strong>
+                  <p>Clean pre-launch tier comparison ($25 / $39 / $49) pointing to thegreatdiscovery.com/helmtrax.</p>
+                  <details class="em-det">
+                    <summary>Read exact email text</summary>
+                    <pre class="em-pre">Hi {{recipient_first_name}},
+
+When you are ready to reach more than 25 contacts a day or put follow-up on autopilot, here is what each paid HelmTrax plan adds while pre-launch monthly pricing is open:
+
+- Starter ($25/mo): Automated Email Campaigns and Journeys (1,000 emails/mo), unlimited active booking events and workflows, 25,000 contacts, 50 GB video and 50 GB file storage.
+- Deluxe ($39/mo): Connect your own domain, remove platform branding, 50,000 contacts, 2,500 emails/mo, 250 GB storage, scheduled messages and AI summaries.
+- Pro ($49/mo): 100,000 contacts, 5,000 emails/mo, 500 GB storage, up to 3 account admins, all-time analytics, and priority support.
+
+Upgrade when you need more:
+https://thegreatdiscovery.com/helmtrax
+
+Bring any plan questions to a live HelmTrax session on our calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team</pre>
+                  </details>
+                </div></div>
+            </section><section class="card">
+              <div class="card-head">
+                <div>
+                  <span class="kicker">Flow 3 · 3A Phase 1 · 3B–3C Phase 2 (Starter+)</span>
+                  <h3>Share &amp; Follow Up</h3>
+                </div>
+                <span class="pill pill--purple">3 emails</span>
+              </div>
+              <p class="muted"><strong>Trigger:</strong> Step 7 send (3A sends immediately on Free up to 25 contacts; 3B &amp; 3C auto-run on Starter+ and preview as an upgrade feature on Free).<br><strong>Exit:</strong> When a contact creates a free account, they enter Flow 1 -&gt; Flow 2 automatically. Includes a polite skip line until cross-tenant auto-exit activates in Phase 2.</p>
+              <div class="stack"><div class="em-item">
+                  <div class="em-top">
+                    <div class="em-tags">
+                      <span class="pill pill--ink">Email 3A</span>
+                      <span class="pill pill--soft">Step 7 Immediate (Free + Paid)</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="Subject: A free tool I am using
+
+Hi {{recipient_first_name}},
+
+I just set up HelmTrax from The Great Discovery. It keeps track of my contacts, lets people book time with me, and puts everything I do behind one link, at no cost.
+
+I thought you might want to try it too. Create your free account here:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}">Copy</button>
+                  </div>
+                  <strong>A free tool I am using</strong>
+                  <p>Pre-written peer invite carrying all 3 member links: affiliate funnel, profile page, booking link.</p>
+                  <details class="em-det">
+                    <summary>Read exact email text</summary>
+                    <pre class="em-pre">Hi {{recipient_first_name}},
+
+I just set up HelmTrax from The Great Discovery. It keeps track of my contacts, lets people book time with me, and puts everything I do behind one link, at no cost.
+
+I thought you might want to try it too. Create your free account here:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}</pre>
+                  </details>
+                </div><div class="em-item">
+                  <div class="em-top">
+                    <div class="em-tags">
+                      <span class="pill pill--ink">Email 3B</span>
+                      <span class="pill pill--soft">Day +3 (Starter+ Auto / Free Preview)</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="Subject: Quick follow-up on that free tool + live walkthroughs
+
+Hi {{recipient_first_name}},
+
+Sending one quick follow-up in case my last note got buried. (If you already set up your free account, skip this and grab a time on my calendar below if you want a quick walkthrough.)
+
+With HelmTrax from The Great Discovery, you can keep track of up to 5,000 contacts, build 5 websites, and share one booking link at no cost. And it already works with AI.
+
+Create your free account here:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+Want to see live walkthroughs and events first? Check out the live calendar here:
+https://thegreatdiscovery.com/calendar?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}">Copy</button>
+                  </div>
+                  <strong>Quick follow-up on that free tool + live walkthroughs</strong>
+                  <p>All 3 member links + member-attributed TGD Live Calendar (?affiliate={{member_username}}).</p>
+                  <details class="em-det">
+                    <summary>Read exact email text</summary>
+                    <pre class="em-pre">Hi {{recipient_first_name}},
+
+Sending one quick follow-up in case my last note got buried. (If you already set up your free account, skip this and grab a time on my calendar below if you want a quick walkthrough.)
+
+With HelmTrax from The Great Discovery, you can keep track of up to 5,000 contacts, build 5 websites, and share one booking link at no cost. And it already works with AI.
+
+Create your free account here:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+Want to see live walkthroughs and events first? Check out the live calendar here:
+https://thegreatdiscovery.com/calendar?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}</pre>
+                  </details>
+                </div><div class="em-item">
+                  <div class="em-top">
+                    <div class="em-tags">
+                      <span class="pill pill--ink">Email 3C</span>
+                      <span class="pill pill--soft">Day +7 (Starter+ Auto / Free Preview)</span>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy="Subject: Leaving my links here anytime you need them
+
+Hi {{recipient_first_name}},
+
+Last quick note so I do not crowd your inbox. Leaving all three links in one spot if you want to cancel a few subscriptions later or test HelmTrax when you have 10 minutes.
+
+Create your free account anytime:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}">Copy</button>
+                  </div>
+                  <strong>Leaving my links here anytime you need them</strong>
+                  <p>Friendly, zero-pressure final follow-up carrying all 3 member links.</p>
+                  <details class="em-det">
+                    <summary>Read exact email text</summary>
+                    <pre class="em-pre">Hi {{recipient_first_name}},
+
+Last quick note so I do not crowd your inbox. Leaving all three links in one spot if you want to cancel a few subscriptions later or test HelmTrax when you have 10 minutes.
+
+Create your free account anytime:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}</pre>
+                  </details>
+                </div></div>
+            </section>
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">Outside Evergreen Drips</span>
+          <h3>Optional Standalone Add-Ons</h3>
+        </div>
+      </div>
+      <div class="stack"><div class="em-item">
+              <div class="em-top">
+                <div class="em-tags"><span class="pill pill--soft">Optional Add-On</span></div>
+                <button type="button" class="copy-btn" data-copy="Subject: Three days left for HelmTrax pre-launch monthly pricing
+
+Hi {{recipient_first_name}},
+
+Quick reminder before HelmTrax pre-launch rates adjust on January 15, 2027.
+
+Your Free workspace stays free with no card needed. If you plan to use automated Email Campaigns, Journeys, unlimited booking events, or your own domain this year, subscribing before January 15 locks in your pre-launch monthly rate for life:
+
+- Starter: $25/mo (moves to $39/mo on Jan 15)
+- Deluxe: $39/mo (moves to $59/mo on Jan 15)
+- Pro: $49/mo (moves to $79/mo on Jan 15)
+
+Review plans here:
+https://thegreatdiscovery.com/helmtrax
+
+The Great Discovery Team">Copy</button>
+              </div>
+              <strong>Standalone 1-Time Broadcast (Jan 12 — Outside Evergreen Drips)</strong>
+              <p>Schedule separately once leadership confirms the Jan 15 pre-launch cutoff date · Subject: <em>Three days left for HelmTrax pre-launch monthly pricing</em></p>
+              <details class="em-det">
+                <summary>Read exact email text</summary>
+                <pre class="em-pre">Hi {{recipient_first_name}},
+
+Quick reminder before HelmTrax pre-launch rates adjust on January 15, 2027.
+
+Your Free workspace stays free with no card needed. If you plan to use automated Email Campaigns, Journeys, unlimited booking events, or your own domain this year, subscribing before January 15 locks in your pre-launch monthly rate for life:
+
+- Starter: $25/mo (moves to $39/mo on Jan 15)
+- Deluxe: $39/mo (moves to $59/mo on Jan 15)
+- Pro: $49/mo (moves to $79/mo on Jan 15)
+
+Review plans here:
+https://thegreatdiscovery.com/helmtrax
+
+The Great Discovery Team</pre>
+              </details>
+            </div><div class="em-item">
+              <div class="em-top">
+                <div class="em-tags"><span class="pill pill--soft">Optional Add-On</span></div>
+                <button type="button" class="copy-btn" data-copy="Subject: Your HelmTrax upgrade is waiting whenever you are ready
+
+Hi {{recipient_first_name}},
+
+Looks like you stepped away before finishing your HelmTrax upgrade.
+
+Pre-launch monthly rates are still open with no long-term lock-in (Starter $25/mo, Deluxe $39/mo, Pro $49/mo). You can finish anytime here:
+https://thegreatdiscovery.com/helmtrax
+
+Have a question before upgrading? Check our live sessions on the TGD calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team">Copy</button>
+              </div>
+              <strong>Optional Phase 2 Checkout Reminder (1 Email Max)</strong>
+              <p>Enable only if TGD wires a checkout.started webhook (suppressed if Flow 1 emailed within 12h) · Subject: <em>Your HelmTrax upgrade is waiting whenever you are ready</em></p>
+              <details class="em-det">
+                <summary>Read exact email text</summary>
+                <pre class="em-pre">Hi {{recipient_first_name}},
+
+Looks like you stepped away before finishing your HelmTrax upgrade.
+
+Pre-launch monthly rates are still open with no long-term lock-in (Starter $25/mo, Deluxe $39/mo, Pro $49/mo). You can finish anytime here:
+https://thegreatdiscovery.com/helmtrax
+
+Have a question before upgrading? Check our live sessions on the TGD calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team</pre>
+              </details>
+            </div></div>
+    </section>
+  </section>
+
+  <!-- TAB 3: ENGINEERING SPEC & 2-PHASE ROADMAP -->
+  <section class="panel" data-panel="spec">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">Project Context · Assigned by Tim Taylor</span>
+          <h2>Why We Are Implementing This</h2>
+        </div>
+        <button type="button" class="copy-btn" data-copy="# Share HelmTrax — Development Handoff Kit (7-Step Duplication Funnel)
+
+**Prepared by:** Alex Hitt, VP of Marketing (Assigned Journey Implementation Lead), The Great Discovery · **Date:** 2026-12-17
+**Scope:** **7 Onboarding Steps · 8 Ready Emails · 1 New Token** — ready for Robert Proctor&#x27;s team to add directly to the current HelmTrax site (zero new TGD webhooks required for Phase 1).
+
+## Project Context
+
+Tim Taylor assigned Alex Hitt to lead the HelmTrax onboarding journey implementation. Our goal is turning HelmTrax&#x27;s existing onboarding into a self-perpetuating system of duplication through a 7-step onboarding flow backed by automated rescue, upgrade, and contact follow-up emails. Everything is mapped out and written inside this Development Handoff Kit for Robert Proctor&#x27;s team to add directly to the current HelmTrax site.
+
+---
+
+## Implementation Roadmap
+
+### Phase 1 — Immediate (Target Thu–Fri, Dec 17–18 · ~3–4 hrs · Zero New TGD Webhooks)
+
+1. Attach the 4 HelmTrax setup video cover images to their respective in-app video pages (included in Covers tab + email attachments).
+2. Add 1 new merge token — {{member_username}} — to the Step 7 invite editor (never falling back to tgd1).
+3. Activate Step 7 (&#x27;Share HelmTrax&#x27;) with Email 3A, 1–25 Free top-contact picker (50–100+ on Starter+), and live 3-link preview.
+4. Load Emails 1A, 1B, and 1C into the existing Incomplete Setup Journey pointing to member-admin/setup and evergreen thegreatdiscovery.com/calendar.
+5. Alex runs a quick live test signup across an active account as soon as Phase 1 is live.
+
+### Phase 2 — Follow-Up (Dec 18–23 · Ahead of Holiday Break)
+
+1. Michael (TGD) mounts the Step 2 welcome page with a one-click Upward SSO setup button and confirms upgrade billing sync between thegreatdiscovery.com/helmtrax and HelmTrax.
+2. Robert &amp; Saim enable Flow 2 paid upgrade emails (2A–2B after Step 7) and Flow 3 automated follow-up (3B–3C active on Starter+, previewed as an upgrade unlock on Free).
+3. Suppress Weekly Engagement Score emails during Days 0–6 so new members get a clean Week-1 onboarding experience.
+4. Optional polish before the holiday break (Dec 25–27 / Jan 1–3): cross-tenant auto-exit when a prospect signs up + optional 1-email checkout nudge + standalone Jan 12 pricing broadcast.
+
+## The 5 Merge Tokens (4 Already Live · Only 1 New)
+
+| Token | Status | Exact Use |
+|---|---|---|
+| `{{recipient_first_name}}` | **Live** | Greeting across all 3 flows (fallback: there). |
+| `{{member_first_name}}` | **Live** | Member sign-off on Flow 3 contact emails. |
+| `{{member_bio_url}}` | **Live** | Member profile page on Flow 3 (verified in Step 7 live preview). |
+| `{{scheduling_link}}` | **Live** | Member booking calendar link on Flow 3 (verified in Step 7 live preview). |
+| `{{member_username}}` | **ADD (ONLY 1 NEW)** | Powers referral funnel (?affiliate={{member_username}}) and member calendar link. Never fall back to tgd1. |
+
+## Operating Rules &amp; Quick Checks
+
+- **Step 7 Viral Completion Gate (1–25 Free / 50–100+ Starter+):** Account setup stays incomplete until Step 7 (&#x27;Share HelmTrax&#x27;) sends. Free accounts pick 1–25 top contacts (fitting the 25/day Free send limit cleanly); 50–100+ bulk sends unlock on Starter ($25/mo).
+- **Evergreen Destinations &amp; Billing Sync Check:** Company setup emails link to direct HelmTrax Setup (thegreatdiscovery.page/member-admin/setup) and our evergreen events page (thegreatdiscovery.com/calendar). Paid upgrade buttons point to thegreatdiscovery.com/helmtrax — please confirm with Michael that TGD checkout and HelmTrax billing stay cleanly synced for affiliate commissions.
+- **Clean Week-1 Member Inbox (Phase 2):** Suppress Weekly Engagement Score emails during Days 0–6 after signup so new members only receive Flow 1 / Flow 2 during their first week. All member-facing journey copy uses &#x27;HelmTrax from The Great Discovery&#x27; exclusively.
+- **Confirm Current Step 7 Build Status:** If your team already started building Step 7 after our Dec 9 note, just plug in the final Email 3A copy, 1–25 Free contact limit, live 3-link preview, and {{member_username}} token below.
+
+## The 3 Automated Flows &amp; 8 Emails
+
+### Flow 1: Finish Setup (Phase 1 · Immediate (Target Thu–Fri, Dec 17–18))
+- **Direction:** Platform -&gt; New Free Member
+- **Trigger:** New member creates a free HelmTrax account (plugs into the existing Incomplete Setup Journey).
+- **Exit rule:** Stops automatically the moment setup_completed == true (Step 7 sent).
+  - **Email 1A (Right Away (T+0)):** `Your free HelmTrax account is ready` — Launch guided setup (~10 min) or pick a live training on the TGD Calendar.
+  - **Email 1B (Day +1 (24 Hours)):** `Need a quick hand finishing HelmTrax setup?` — Clears the two most common stalls (email/calendar consent reassurance + booking link) + TGD Calendar.
+  - **Email 1C (Day +4):** `Want to set up HelmTrax live with us?` — Evergreen live-setup rescue pointing directly to the TGD Events Calendar.
+
+### Flow 2: Upgrade to Paid (Phase 2 · Follow-Up (Dec 18–23))
+- **Direction:** Platform -&gt; Member Who Completed Setup (Still Free)
+- **Trigger:** setup_completed == true AND plan == free.
+- **Exit rule:** Stops automatically as soon as the member upgrades to Starter, Deluxe, or Pro.
+  - **Email 2A (+1 Hour after Step 7):** `Your invites are out: put follow-up on autopilot` — Clear Free vs. Starter ($25/mo) bridge — Starter unlocks automated follow-up journeys and unlimited bookings.
+  - **Email 2B (Day +4 after Step 7):** `Compare HelmTrax Starter, Deluxe, and Pro` — Clean pre-launch tier comparison ($25 / $39 / $49) pointing to thegreatdiscovery.com/helmtrax.
+
+### Flow 3: Share &amp; Follow Up (3A Phase 1 · 3B–3C Phase 2 (Starter+))
+- **Direction:** Member&#x27;s HelmTrax CRM -&gt; Their Imported Contacts
+- **Trigger:** Step 7 send (3A sends immediately on Free up to 25 contacts; 3B &amp; 3C auto-run on Starter+ and preview as an upgrade feature on Free).
+- **Exit rule:** When a contact creates a free account, they enter Flow 1 -&gt; Flow 2 automatically. Includes a polite skip line until cross-tenant auto-exit activates in Phase 2.
+  - **Email 3A (Step 7 Immediate (Free + Paid)):** `A free tool I am using` — Pre-written peer invite carrying all 3 member links: affiliate funnel, profile page, booking link.
+  - **Email 3B (Day +3 (Starter+ Auto / Free Preview)):** `Quick follow-up on that free tool + live walkthroughs` — All 3 member links + member-attributed TGD Live Calendar (?affiliate={{member_username}}).
+  - **Email 3C (Day +7 (Starter+ Auto / Free Preview)):** `Leaving my links here anytime you need them` — Friendly, zero-pressure final follow-up carrying all 3 member links.
+
+## Optional Standalone Add-Ons (Outside Evergreen Drips)
+
+- **Standalone 1-Time Broadcast (Jan 12 — Outside Evergreen Drips)** — *Schedule separately once leadership confirms the Jan 15 pre-launch cutoff date* (`Three days left for HelmTrax pre-launch monthly pricing`)
+- **Optional Phase 2 Checkout Reminder (1 Email Max)** — *Enable only if TGD wires a checkout.started webhook (suppressed if Flow 1 emailed within 12h)* (`Your HelmTrax upgrade is waiting whenever you are ready`)
+">Copy Spec</button>
+      </div>
+      <p class="muted">Tim Taylor assigned Alex Hitt to lead the HelmTrax onboarding journey implementation. Our goal is turning HelmTrax&#x27;s existing onboarding into a self-perpetuating system of duplication through a 7-step onboarding flow backed by automated rescue, upgrade, and contact follow-up emails. Everything is mapped out and written inside this Development Handoff Kit for Robert Proctor&#x27;s team to add directly to the current HelmTrax site.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">HelmTrax Site Implementation · Robert &amp; Saim</span>
+          <h2>Two-Phase Implementation Roadmap</h2>
+        </div>
+      </div>
+      <p class="muted"><strong>Phase 1 — Immediate (Target Thu–Fri, Dec 17–18 · ~3–4 hrs · Zero New TGD Webhooks)</strong></p>
+      <ol class="ol-clean"><li>Attach the 4 HelmTrax setup video cover images to their respective in-app video pages (included in Covers tab + email attachments).</li><li>Add 1 new merge token — {{member_username}} — to the Step 7 invite editor (never falling back to tgd1).</li><li>Activate Step 7 (&#x27;Share HelmTrax&#x27;) with Email 3A, 1–25 Free top-contact picker (50–100+ on Starter+), and live 3-link preview.</li><li>Load Emails 1A, 1B, and 1C into the existing Incomplete Setup Journey pointing to member-admin/setup and evergreen thegreatdiscovery.com/calendar.</li><li>Alex runs a quick live test signup across an active account as soon as Phase 1 is live.</li></ol>
+      <p class="muted" style="margin-top:8px;"><strong>Phase 2 — Follow-Up (Dec 18–23 · Ahead of Holiday Break)</strong></p>
+      <ol class="ol-clean"><li>Michael (TGD) mounts the Step 2 welcome page with a one-click Upward SSO setup button and confirms upgrade billing sync between thegreatdiscovery.com/helmtrax and HelmTrax.</li><li>Robert &amp; Saim enable Flow 2 paid upgrade emails (2A–2B after Step 7) and Flow 3 automated follow-up (3B–3C active on Starter+, previewed as an upgrade unlock on Free).</li><li>Suppress Weekly Engagement Score emails during Days 0–6 so new members get a clean Week-1 onboarding experience.</li><li>Optional polish before the holiday break (Dec 25–27 / Jan 1–3): cross-tenant auto-exit when a prospect signs up + optional 1-email checkout nudge + standalone Jan 12 pricing broadcast.</li></ol>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">4 Already Live · Only 1 New</span>
+          <h2>The 5 Merge Tokens</h2>
+        </div>
+      </div>
+      <div class="stack"><div class="tok-item">
+          <div class="tok-top">
+            <code>{{recipient_first_name}}</code>
+            <span class="pill pill--green">Live</span>
+          </div>
+          <p>Greeting across all 3 flows (fallback: there).</p>
+        </div><div class="tok-item">
+          <div class="tok-top">
+            <code>{{member_first_name}}</code>
+            <span class="pill pill--green">Live</span>
+          </div>
+          <p>Member sign-off on Flow 3 contact emails.</p>
+        </div><div class="tok-item">
+          <div class="tok-top">
+            <code>{{member_bio_url}}</code>
+            <span class="pill pill--green">Live</span>
+          </div>
+          <p>Member profile page on Flow 3 (verified in Step 7 live preview).</p>
+        </div><div class="tok-item">
+          <div class="tok-top">
+            <code>{{scheduling_link}}</code>
+            <span class="pill pill--green">Live</span>
+          </div>
+          <p>Member booking calendar link on Flow 3 (verified in Step 7 live preview).</p>
+        </div><div class="tok-item is-new">
+          <div class="tok-top">
+            <code>{{member_username}}</code>
+            <span class="pill pill--gold">ADD (ONLY 1 NEW)</span>
+          </div>
+          <p>Powers referral funnel (?affiliate={{member_username}}) and member calendar link. Never fall back to tgd1.</p>
+        </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">How It Operates</span>
+          <h2>Operating Rules &amp; Open Checks</h2>
+        </div>
+      </div>
+      <div class="stack"><div class="rule-item">
+          <strong>Step 7 Viral Completion Gate (1–25 Free / 50–100+ Starter+)</strong>
+          <p>Account setup stays incomplete until Step 7 (&#x27;Share HelmTrax&#x27;) sends. Free accounts pick 1–25 top contacts (fitting the 25/day Free send limit cleanly); 50–100+ bulk sends unlock on Starter ($25/mo).</p>
+        </div><div class="rule-item">
+          <strong>Evergreen Destinations &amp; Billing Sync Check</strong>
+          <p>Company setup emails link to direct HelmTrax Setup (thegreatdiscovery.page/member-admin/setup) and our evergreen events page (thegreatdiscovery.com/calendar). Paid upgrade buttons point to thegreatdiscovery.com/helmtrax — please confirm with Michael that TGD checkout and HelmTrax billing stay cleanly synced for affiliate commissions.</p>
+        </div><div class="rule-item">
+          <strong>Clean Week-1 Member Inbox (Phase 2)</strong>
+          <p>Suppress Weekly Engagement Score emails during Days 0–6 after signup so new members only receive Flow 1 / Flow 2 during their first week. All member-facing journey copy uses &#x27;HelmTrax from The Great Discovery&#x27; exclusively.</p>
+        </div><div class="rule-item">
+          <strong>Confirm Current Step 7 Build Status</strong>
+          <p>If your team already started building Step 7 after our Dec 9 note, just plug in the final Email 3A copy, 1–25 Free contact limit, live 3-link preview, and {{member_username}} token below.</p>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 4 SETUP VIDEO COVERS -->
+  <section class="panel" data-panel="covers">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="kicker">Ready for In-App Setup Video Pages</span>
+          <h2>4 Approved Setup Video Covers</h2>
+        </div>
+        <span class="pill pill--green">16:9 JPG</span>
+      </div>
+      <p class="muted">Drop these four cover thumbnails onto their matching HelmTrax setup video pages.</p>
+      <div class="covers-grid"><div class="cover-card">
+          <div class="cover-img"><img src="assets/covers/1-profile.jpg" alt="Video 1 · Your Profile Page" loading="lazy"></div>
+          <div class="cover-foot">
+            <strong>Video 1 · Your Profile Page</strong>
+            <a class="dl-btn" href="assets/covers/1-profile.jpg" download="HelmTrax-1-Profile-Page.jpg">Download JPG</a>
+          </div>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/covers/2-booking.jpg" alt="Video 2 · Your Booking Page" loading="lazy"></div>
+          <div class="cover-foot">
+            <strong>Video 2 · Your Booking Page</strong>
+            <a class="dl-btn" href="assets/covers/2-booking.jpg" download="HelmTrax-2-Booking-Page.jpg">Download JPG</a>
+          </div>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/covers/3-crm.jpg" alt="Video 3 · Your CRM" loading="lazy"></div>
+          <div class="cover-foot">
+            <strong>Video 3 · Your CRM</strong>
+            <a class="dl-btn" href="assets/covers/3-crm.jpg" download="HelmTrax-3-CRM.jpg">Download JPG</a>
+          </div>
+        </div><div class="cover-card">
+          <div class="cover-img"><img src="assets/covers/4-mysite.jpg" alt="Video 4 · Your AI MySite" loading="lazy"></div>
+          <div class="cover-foot">
+            <strong>Video 4 · Your AI MySite</strong>
+            <a class="dl-btn" href="assets/covers/4-mysite.jpg" download="HelmTrax-4-AI-MySite.jpg">Download JPG</a>
+          </div>
+        </div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const SLIDES = [{"num": 1, "title": "Development Handoff Kit", "notes": "Tim Taylor assigned Alex Hitt to lead the HelmTrax onboarding journey implementation. This Development Handoff Kit maps out the complete 7-step onboarding & self-perpetuating duplication funnel for Robert Proctor's team to add directly to the current HelmTrax site.", "img": "slides/slide_01.png"}, {"num": 2, "title": "Self-Perpetuating Duplication", "notes": "Project context: HelmTrax already has strong onboarding basics (Steps 1\u20136 + 1-click contact import). We are adding Step 7 plus 8 automated emails and 1 new merge token so onboarding becomes a self-perpetuating system of duplication.", "img": "slides/slide_02.png"}, {"num": 3, "title": "Four Steps. One Loop.", "notes": "1. Join Free ($0): Live on thegreatdiscovery.com/funnel/helmtrax.\n2. Set Up (~10 min self-serve or live call via thegreatdiscovery.com/calendar): Profile, Email/Calendar, Booking Link, 1-Click Top Contacts.\n3. Share (Step 7): 1-click invite to 1\u201325 contacts carrying referral funnel, profile page, and booking link.\n4. Upgrade: Unlock Starter ($25/mo) for automated Day 3 & Day 7 follow-up and 50\u2013100+ sends.", "img": "slides/slide_03.png"}, {"num": 4, "title": "Complete Screenshot Journey Map", "notes": "Full end-to-end visual Mermaid journey chart showing every real funnel stage, both decision diamonds (Finished Step 7? and Paid Plan?), Flow 1 rescue loop, Flow 2 upgrade path, Flow 3 autopilot follow-up, and the golden self-perpetuating duplication loop back to Stage 1. Watch the 90-second narrated walkthrough in the Hub.", "img": "slides/slide_04.png"}, {"num": 5, "title": "Every Live Screen in Order", "notes": "Visual screen-by-screen record across the funnel: (1) Live TGD free entry funnel, (2) Step 2 welcome & SSO handoff, (3) Existing 6-step HelmTrax guided setup, (4) Live evergreen TGD Events Calendar for rescue emails, (5) Step 7 Share HelmTrax viral gate, and (6) Live HelmTrax paid pricing tiers ($25 / $39 / $49).", "img": "slides/slide_05.png"}, {"num": 6, "title": "Flow 1: Finish Setup", "notes": "Plugs straight into HelmTrax's existing Incomplete Setup Journey (zero new TGD webhooks).\n- Left: Existing 6 setup steps + 4 short setup videos (cover images attached in email & Covers tab) + Step 7 completion gate.\n- Right: 3 timed rescue emails (Right Away, Day 1, Day 4) pointing to member-admin/setup and evergreen thegreatdiscovery.com/calendar. Stops automatically when Step 7 completes.", "img": "slides/slide_06.png"}, {"num": 7, "title": "Step 7: Share HelmTrax", "notes": "The final step inside Account Setup. Setup stays incomplete until Step 7 sends.\nUses 1-click Gmail/Microsoft top-contact import capped at 1\u201325 contacts on Free (fitting the 25/day Free limit; 50\u2013100+ unlocks on Starter). Shows a live preview of all 3 member links before send. Only 1 new merge token required: {{member_username}}.", "img": "slides/slide_07.png"}, {"num": 8, "title": "Flow 2: Paid Upgrade", "notes": "Triggers once setup_completed == true AND plan == free. Stops automatically on upgrade.\nTwo evergreen emails (+1 hr and Day 4) bridging active users from Free to Starter ($25/mo), Deluxe ($39/mo), or Pro ($49/mo). Links point to thegreatdiscovery.com/helmtrax \u2014 please confirm TGD checkout & HelmTrax billing sync with Michael.", "img": "slides/slide_08.png"}, {"num": 9, "title": "Flow 3: 3-Link Follow-Up", "notes": "Sends from the member's HelmTrax CRM to their imported contacts. Every email includes all 3 member links.\n- 3A sends immediately at Step 7 on Free (1\u201325 contacts) and Paid (50\u2013100+).\n- 3B (Day 3) and 3C (Day 7) run automatically on Starter+ ($25/mo) and preview as an upgrade unlock inside Free. 3B also adds the member's affiliate-attributed TGD Calendar link (?affiliate={{member_username}}).", "img": "slides/slide_09.png"}, {"num": 10, "title": "Tokens & Operating Rules", "notes": "Clean technical contract for Saim's team:\n- Only 1 new merge token needed: {{member_username}} (never falling back to tgd1). The other 4 tokens already exist.\n- Free Step 7 cap: 1\u201325 contacts (50\u2013100+ unlocks Starter).\n- Evergreen URLs only (setup, TGD calendar, and TGD upgrade page \u2014 confirm TGD/HelmTrax billing sync with Michael).\n- Pause Weekly Engagement Score emails during Days 0\u20136 in Phase 2 so Week 1 stays focused.", "img": "slides/slide_10.png"}, {"num": 11, "title": "Two-Phase Launch Roadmap", "notes": "Clean rollout ahead of the Dec 25 holiday break and January free creator launch:\n- Phase 1 (Immediate, target Thu\u2013Fri Dec 17\u201318 if Saim has ~3\u20134 hrs, 0 new TGD hooks): Attach 4 setup video covers, add {{member_username}}, turn on Step 7 + Email 3A (1\u201325 Free), load 3 Setup emails (1A\u20131C).\n- Phase 2 (Follow-Up, Dec 18\u201323): Michael mounts Step 2 one-click SSO button & confirms upgrade billing sync; Robert & Saim enable Flow 2 paid upgrades, Flow 3 Starter+ auto follow-up, and pause Days 0\u20136 weekly score.", "img": "slides/slide_11.png"}, {"num": 12, "title": "Ready for Your Dev Team", "notes": "Return to the Development Handoff Kit to watch both narrated videos (47-sec summary & 90-sec Mermaid chart walkthrough), inspect the full screenshot journey map, copy all 8 ready-to-paste emails, and download the 4 setup video covers.", "img": "slides/slide_12.png"}];
+  let cur = 0;
+  const img = document.getElementById('stageImg');
+  const idxEl = document.getElementById('stageIdx');
+  const title = document.getElementById('stageTitle');
+  const note = document.getElementById('stageNote');
+  const openBtn = document.getElementById('hubOpen');
+  const thumbs = Array.from(document.querySelectorAll('.thumb-card'));
+
+  function setSlide(i) {
+    cur = Math.max(0, Math.min(SLIDES.length - 1, i));
+    const s = SLIDES[cur];
+    img.src = s.img;
+    img.alt = 'Slide ' + s.num + ': ' + s.title;
+    idxEl.textContent = 'Slide ' + s.num + ' of ' + SLIDES.length;
+    title.textContent = s.title;
+    note.textContent = s.notes;
+    openBtn.href = 'deck.html#slide-' + s.num;
+    thumbs.forEach(function (t, k) { t.classList.toggle('is-current', k === cur); });
+  }
+
+  document.getElementById('hubPrev').addEventListener('click', function () { setSlide(cur - 1); });
+  document.getElementById('hubNext').addEventListener('click', function () { setSlide(cur + 1); });
+  thumbs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      setSlide(parseInt(t.dataset.go, 10));
+      document.querySelector('.stage-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+  setSlide(0);
+
+  const VIDEOS = {
+    summary: {
+      kicker: 'Start Here · 47-Second Executive Summary',
+      heading: 'Watch the Development Handoff Overview',
+      topBtn: '▶ Play (0:47)',
+      playPill: '▶ Play Overview',
+      durPill: '0:47 · Narrated',
+      poster: 'assets/explainer-poster.jpg',
+      src: 'assets/share-helmtrax-45s.mp4',
+      dl: 'Share-HelmTrax-Dev-Handoff-Overview.mp4',
+      cap: 'Explains our 7-step duplication goal, all 8 emails, and Phase 1 / Phase 2 implementation on HelmTrax.'
+    },
+    walkthrough: {
+      kicker: 'Visual Blueprint · 90-Second Chart Walkthrough',
+      heading: 'Stage-by-Stage Screenshot Mermaid Tour',
+      topBtn: '▶ Play (1:30)',
+      playPill: '▶ Play Chart Tour',
+      durPill: '1:30 · Narrated',
+      poster: 'assets/journey-map-full.jpg',
+      src: 'assets/journey-walkthrough.mp4',
+      dl: 'Share-HelmTrax-Journey-Chart-Walkthrough.mp4',
+      cap: 'Pans across all 7 real stage screenshots, both decision diamonds, all 3 email flows, and the duplication loop.'
+    }
+  };
+
+  const playBtn = document.getElementById('playExplainer');
+  const playTopBtn = document.getElementById('playExplainerTop');
+  const vFrame = document.getElementById('videoFrame');
+  const vEl = document.getElementById('explainerVideo');
+  const vSrc = document.getElementById('vSource');
+  const vPoster = document.getElementById('vPosterImg');
+  const vTabs = Array.from(document.querySelectorAll('.vtab'));
+
+  function selectVideo(key, autoplay) {
+    const v = VIDEOS[key];
+    if (!v || !vEl) return;
+    vTabs.forEach(function (t) { t.classList.toggle('is-active', t.dataset.vkey === key); });
+    document.getElementById('vKicker').textContent = v.kicker;
+    document.getElementById('vHeading').textContent = v.heading;
+    if (playTopBtn) playTopBtn.textContent = v.topBtn;
+    document.getElementById('vPlayPill').textContent = v.playPill;
+    document.getElementById('vDurPill').textContent = v.durPill;
+    document.getElementById('vCap').textContent = v.cap;
+    const dlEl = document.getElementById('vDownload');
+    dlEl.href = v.src;
+    dlEl.setAttribute('download', v.dl);
+    vPoster.src = v.poster;
+    vEl.pause();
+    vEl.poster = v.poster;
+    vSrc.src = v.src;
+    vEl.load();
+    if (autoplay) {
+      vFrame.classList.add('is-playing');
+      vEl.play().catch(function () {});
+    } else {
+      vFrame.classList.remove('is-playing');
+    }
+  }
+
+  function startExplainer() {
+    if (!vFrame || !vEl) return;
+    vFrame.classList.add('is-playing');
+    vEl.play().catch(function () {});
+  }
+  if (playBtn) playBtn.addEventListener('click', startExplainer);
+  if (playTopBtn) playTopBtn.addEventListener('click', startExplainer);
+  vTabs.forEach(function (t) {
+    t.addEventListener('click', function () { selectVideo(t.dataset.vkey, false); });
+  });
+
+  const tabs = Array.from(document.querySelectorAll('.nav-tab'));
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  function openTab(name) {
+    tabs.forEach(function (x) { x.classList.toggle('is-active', x.dataset.tab === name); });
+    panels.forEach(function (p) { p.classList.toggle('is-active', p.dataset.panel === name); });
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      openTab(b.dataset.tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  const jumpBtn = document.getElementById('jumpWalkthrough');
+  if (jumpBtn) {
+    jumpBtn.addEventListener('click', function () {
+      openTab('overview');
+      selectVideo('walkthrough', true);
+      document.querySelector('.video-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    const txt = btn.getAttribute('data-copy');
+    const orig = btn.textContent;
+    function flash() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('is-copied');
+      setTimeout(function () { btn.textContent = orig; btn.classList.remove('is-copied'); }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(flash).catch(function () {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta); flash();
+      });
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); flash();
+    }
+  });
+})();
+</script>
+</body>
+</html>
