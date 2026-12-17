@@ -592,6 +592,64 @@ html, body {
 }
 .map-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+.ai-card {
+  background: linear-gradient(145deg, #240861 0%, #3F11A1 100%);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(251, 204, 52, 0.55);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 18px 40px rgba(36, 8, 97, 0.22);
+}
+.ai-card .kicker { color: var(--gold); }
+.ai-card h2 { margin: 2px 0 0; font-size: 18px; font-weight: 850; letter-spacing: -0.02em; color: #FFFFFF; }
+.ai-card .ai-sub { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.88); line-height: 1.48; }
+.ai-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ai-btn-gold {
+  appearance: none;
+  border: none;
+  background-color: #FBCC34;
+  color: #160A36;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ai-btn-gold.is-copied { background-color: #10B981; color: #FFFFFF; }
+.ai-btn-ghost {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ai-card .em-det summary { color: #FBCC34; }
+.ai-card .em-pre {
+  background: #140B29;
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.18);
+  max-height: 420px;
+  overflow-y: auto;
+}
+
 @media (max-width: 520px) {
   .cta-row { grid-template-columns: 1fr; }
   .topbar-in { padding: 8px 10px; gap: 5px; }
@@ -632,81 +690,7 @@ html, body {
     </div>
     <div class="cta-row">
       <a class="btn btn--gold" href="deck.html">Open 12-Slide Deck ↗</a>
-      <button type="button" class="btn btn--ghost" data-copy="# Share HelmTrax — Development Handoff Kit (7-Step Duplication Funnel)
-
-**Prepared by:** Alex Hitt, VP of Marketing (Assigned Journey Implementation Lead), The Great Discovery · **Date:** 2026-12-17
-**Scope:** **7 Onboarding Steps · 8 Ready Emails · 1 New Token** — ready for Robert Proctor&#x27;s team to add directly to the current HelmTrax site (zero new TGD webhooks required for Phase 1).
-
-## Project Context
-
-Tim Taylor assigned Alex Hitt to lead the HelmTrax onboarding journey implementation. Our goal is turning HelmTrax&#x27;s existing onboarding into a self-perpetuating system of duplication through a 7-step onboarding flow backed by automated rescue, upgrade, and contact follow-up emails. Everything is mapped out and written inside this Development Handoff Kit for Robert Proctor&#x27;s team to add directly to the current HelmTrax site.
-
----
-
-## Implementation Roadmap
-
-### Phase 1 — Immediate (Target Thu–Fri, Dec 17–18 · ~3–4 hrs · Zero New TGD Webhooks)
-
-1. Attach the 4 HelmTrax setup video cover images to their respective in-app video pages (included in Covers tab + email attachments).
-2. Add 1 new merge token — {{member_username}} — to the Step 7 invite editor (never falling back to tgd1).
-3. Activate Step 7 (&#x27;Share HelmTrax&#x27;) with Email 3A, 1–25 Free top-contact picker (50–100+ on Starter+), and live 3-link preview.
-4. Load Emails 1A, 1B, and 1C into the existing Incomplete Setup Journey pointing to member-admin/setup and evergreen thegreatdiscovery.com/calendar.
-5. Alex runs a quick live test signup across an active account as soon as Phase 1 is live.
-
-### Phase 2 — Follow-Up (Dec 18–23 · Ahead of Holiday Break)
-
-1. Michael (TGD) mounts the Step 2 welcome page with a one-click Upward SSO setup button and confirms upgrade billing sync between thegreatdiscovery.com/helmtrax and HelmTrax.
-2. Robert &amp; Saim enable Flow 2 paid upgrade emails (2A–2B after Step 7) and Flow 3 automated follow-up (3B–3C active on Starter+, previewed as an upgrade unlock on Free).
-3. Suppress Weekly Engagement Score emails during Days 0–6 so new members get a clean Week-1 onboarding experience.
-4. Optional polish before the holiday break (Dec 25–27 / Jan 1–3): cross-tenant auto-exit when a prospect signs up + optional 1-email checkout nudge + standalone Jan 12 pricing broadcast.
-
-## The 5 Merge Tokens (4 Already Live · Only 1 New)
-
-| Token | Status | Exact Use |
-|---|---|---|
-| `{{recipient_first_name}}` | **Live** | Greeting across all 3 flows (fallback: there). |
-| `{{member_first_name}}` | **Live** | Member sign-off on Flow 3 contact emails. |
-| `{{member_bio_url}}` | **Live** | Member profile page on Flow 3 (verified in Step 7 live preview). |
-| `{{scheduling_link}}` | **Live** | Member booking calendar link on Flow 3 (verified in Step 7 live preview). |
-| `{{member_username}}` | **ADD (ONLY 1 NEW)** | Powers referral funnel (?affiliate={{member_username}}) and member calendar link. Never fall back to tgd1. |
-
-## Operating Rules &amp; Quick Checks
-
-- **Step 7 Viral Completion Gate (1–25 Free / 50–100+ Starter+):** Account setup stays incomplete until Step 7 (&#x27;Share HelmTrax&#x27;) sends. Free accounts pick 1–25 top contacts (fitting the 25/day Free send limit cleanly); 50–100+ bulk sends unlock on Starter ($25/mo).
-- **Evergreen Destinations &amp; Billing Sync Check:** Company setup emails link to direct HelmTrax Setup (thegreatdiscovery.page/member-admin/setup) and our evergreen events page (thegreatdiscovery.com/calendar). Paid upgrade buttons point to thegreatdiscovery.com/helmtrax — please confirm with Michael that TGD checkout and HelmTrax billing stay cleanly synced for affiliate commissions.
-- **Clean Week-1 Member Inbox (Phase 2):** Suppress Weekly Engagement Score emails during Days 0–6 after signup so new members only receive Flow 1 / Flow 2 during their first week. All member-facing journey copy uses &#x27;HelmTrax from The Great Discovery&#x27; exclusively.
-- **Confirm Current Step 7 Build Status:** If your team already started building Step 7 after our Dec 9 note, just plug in the final Email 3A copy, 1–25 Free contact limit, live 3-link preview, and {{member_username}} token below.
-
-## The 3 Automated Flows &amp; 8 Emails
-
-### Flow 1: Finish Setup (Phase 1 · Immediate (Target Thu–Fri, Dec 17–18))
-- **Direction:** Platform -&gt; New Free Member
-- **Trigger:** New member creates a free HelmTrax account (plugs into the existing Incomplete Setup Journey).
-- **Exit rule:** Stops automatically the moment setup_completed == true (Step 7 sent).
-  - **Email 1A (Right Away (T+0)):** `Your free HelmTrax account is ready` — Launch guided setup (~10 min) or pick a live training on the TGD Calendar.
-  - **Email 1B (Day +1 (24 Hours)):** `Need a quick hand finishing HelmTrax setup?` — Clears the two most common stalls (email/calendar consent reassurance + booking link) + TGD Calendar.
-  - **Email 1C (Day +4):** `Want to set up HelmTrax live with us?` — Evergreen live-setup rescue pointing directly to the TGD Events Calendar.
-
-### Flow 2: Upgrade to Paid (Phase 2 · Follow-Up (Dec 18–23))
-- **Direction:** Platform -&gt; Member Who Completed Setup (Still Free)
-- **Trigger:** setup_completed == true AND plan == free.
-- **Exit rule:** Stops automatically as soon as the member upgrades to Starter, Deluxe, or Pro.
-  - **Email 2A (+1 Hour after Step 7):** `Your invites are out: put follow-up on autopilot` — Clear Free vs. Starter ($25/mo) bridge — Starter unlocks automated follow-up journeys and unlimited bookings.
-  - **Email 2B (Day +4 after Step 7):** `Compare HelmTrax Starter, Deluxe, and Pro` — Clean pre-launch tier comparison ($25 / $39 / $49) pointing to thegreatdiscovery.com/helmtrax.
-
-### Flow 3: Share &amp; Follow Up (3A Phase 1 · 3B–3C Phase 2 (Starter+))
-- **Direction:** Member&#x27;s HelmTrax CRM -&gt; Their Imported Contacts
-- **Trigger:** Step 7 send (3A sends immediately on Free up to 25 contacts; 3B &amp; 3C auto-run on Starter+ and preview as an upgrade feature on Free).
-- **Exit rule:** When a contact creates a free account, they enter Flow 1 -&gt; Flow 2 automatically. Includes a polite skip line until cross-tenant auto-exit activates in Phase 2.
-  - **Email 3A (Step 7 Immediate (Free + Paid)):** `A free tool I am using` — Pre-written peer invite carrying all 3 member links: affiliate funnel, profile page, booking link.
-  - **Email 3B (Day +3 (Starter+ Auto / Free Preview)):** `Quick follow-up on that free tool + live walkthroughs` — All 3 member links + member-attributed TGD Live Calendar (?affiliate={{member_username}}).
-  - **Email 3C (Day +7 (Starter+ Auto / Free Preview)):** `Leaving my links here anytime you need them` — Friendly, zero-pressure final follow-up carrying all 3 member links.
-
-## Optional Standalone Add-Ons (Outside Evergreen Drips)
-
-- **Standalone 1-Time Broadcast (Jan 12 — Outside Evergreen Drips)** — *Schedule separately once leadership confirms the Jan 15 pre-launch cutoff date* (`Three days left for HelmTrax pre-launch monthly pricing`)
-- **Optional Phase 2 Checkout Reminder (1 Email Max)** — *Enable only if TGD wires a checkout.started webhook (suppressed if Flow 1 emailed within 12h)* (`Your HelmTrax upgrade is waiting whenever you are ready`)
-">Copy 1-Page Dev Spec</button>
+      <button type="button" class="btn btn--ghost" data-copy-target="aiPromptPre">Copy AI Dev Prompt</button>
     </div>
   </section>
 
@@ -1608,6 +1592,317 @@ The Great Discovery Team</pre>
 
   <!-- TAB 3: ENGINEERING SPEC & 2-PHASE ROADMAP -->
   <section class="panel" data-panel="spec">
+    <div class="ai-card">
+      <div>
+        <span class="kicker">For Your Dev Team's AI · Inspect &amp; Confirm Before Launch</span>
+        <h2>AI Implementation Handoff Prompt</h2>
+      </div>
+      <p class="ai-sub">Paste into Claude Code, Cursor, Codex, or ChatGPT inside the HelmTrax repo. It gives your AI the complete funnel spec and instructs it to inspect what is already built and ask clarifying integration questions before modifying code or launching.</p>
+      <div class="ai-actions">
+        <button type="button" class="ai-btn-gold" data-copy-target="aiPromptPre">Copy AI Handoff Prompt</button>
+        <a class="ai-btn-ghost" href="assets/SHARE-HELMTRAX-AI-HANDOFF-PROMPT.md" download="SHARE-HELMTRAX-AI-HANDOFF-PROMPT.md">Download .md ↓</a>
+      </div>
+      <details class="em-det">
+        <summary>Preview full AI handoff prompt (inspects 8 areas &amp; asks questions before launch)</summary>
+        <pre class="em-pre" id="aiPromptPre"># AI Implementation Handoff Prompt — Share HelmTrax (7-Step Onboarding &amp; Duplication Funnel)
+
+&gt; **How to use this prompt:** Copy everything below the line and paste it into your engineering team&#x27;s AI coding assistant (Claude Code, Cursor, Codex, ChatGPT, etc.) inside the HelmTrax codebase. It will inspect what is already built and ask clarifying integration questions **before** writing code or launching anything live.
+
+---
+
+You are assisting Robert Proctor and Saim&#x27;s engineering team with integrating The Great Discovery&#x27;s **7-Step HelmTrax Onboarding &amp; Duplication Funnel (&quot;Share HelmTrax&quot;)** into the existing HelmTrax application.
+
+## CRITICAL RULE — INSPECT &amp; CONFIRM BEFORE CHANGING OR LAUNCHING ANYTHING
+
+**Do NOT edit files, run migrations, modify live email Journeys, or enable automations yet.**
+
+This handoff specification was written from the product/marketing side without direct visibility into your private HelmTrax codebase, database schema, or live Journey builder settings. Token names (like `{{member_username}}`), event names (like `setup_completed`), and checklist counts below are **logical specifications**, NOT guaranteed literal names in your repo.
+
+Your job happens in **two strict phases**:
+1. **Inspect first:** Check what is already built in this repository and live HelmTrax configuration.
+2. **Ask clarifying &amp; confirmation questions first:** Surface every mismatch, existing partial build, and open integration decision for Robert, Saim, and Alex Hitt (TGD) to confirm **before** you write code or launch anything.
+
+---
+
+## 1. Business Goal &amp; Reference Kit
+
+- **Project Lead:** Alex Hitt, VP of Marketing, The Great Discovery (assigned by Tim Taylor to lead the HelmTrax onboarding journey implementation).
+- **Core Objective:** Turn HelmTrax&#x27;s existing onboarding (Steps 1–6 + 1-click Gmail/Microsoft top-contact import) into a **self-perpetuating duplication loop** by adding **Step 7 (&quot;Share HelmTrax&quot;)** as the final onboarding completion gate, backed by **3 email flows (8 core emails)** and **1 new referral token**.
+- **Interactive Kit &amp; Visual Walkthroughs (Human Reference):**
+  - Web Development Handoff Kit (47s overview video, 90s Mermaid screenshot chart walkthrough, 12-slide deck, interactive map, emails, spec &amp; covers): https://alexhitt.github.io/tgd-work/helmtrax-journey/
+  - Google Drive Backup Folder (MP4s, Mermaid JPG/MMD, docs &amp; 4 cover JPGs): https://drive.google.com/drive/folders/16b0Wfv6uRwGi4mWbT2w1rSEqapI6mzRX
+
+---
+
+## 2. Target Scope (Two Phases)
+
+### Phase 1 — Immediate Launch (Zero New TGD Webhooks Required)
+  1. Attach the 4 HelmTrax setup video cover images to their respective in-app video pages (included in Covers tab + email attachments).
+  2. Add 1 new merge token — {{member_username}} — to the Step 7 invite editor (never falling back to tgd1).
+  3. Activate Step 7 (&#x27;Share HelmTrax&#x27;) with Email 3A, 1–25 Free top-contact picker (50–100+ on Starter+), and live 3-link preview.
+  4. Load Emails 1A, 1B, and 1C into the existing Incomplete Setup Journey pointing to member-admin/setup and evergreen thegreatdiscovery.com/calendar.
+  5. Alex runs a quick live test signup across an active account as soon as Phase 1 is live.
+
+### Phase 2 — Follow-Up
+  1. Michael (TGD) mounts the Step 2 welcome page with a one-click Upward SSO setup button and confirms upgrade billing sync between thegreatdiscovery.com/helmtrax and HelmTrax.
+  2. Robert &amp; Saim enable Flow 2 paid upgrade emails (2A–2B after Step 7) and Flow 3 automated follow-up (3B–3C active on Starter+, previewed as an upgrade unlock on Free).
+  3. Suppress Weekly Engagement Score emails during Days 0–6 so new members get a clean Week-1 onboarding experience.
+  4. Optional polish before the holiday break (Dec 25–27 / Jan 1–3): cross-tenant auto-exit when a prospect signs up + optional 1-email checkout nudge + standalone Jan 12 pricing broadcast.
+
+### Logical Merge Tokens (Map to Your Real Template Engine Syntax)
+  - `{{recipient_first_name}}` (Live): Greeting across all 3 flows (fallback: there).
+  - `{{member_first_name}}` (Live): Member sign-off on Flow 3 contact emails.
+  - `{{member_bio_url}}` (Live): Member profile page on Flow 3 (verified in Step 7 live preview).
+  - `{{scheduling_link}}` (Live): Member booking calendar link on Flow 3 (verified in Step 7 live preview).
+  - `{{member_username}}` (ADD (ONLY 1 NEW)): Powers referral funnel (?affiliate={{member_username}}) and member calendar link. Never fall back to tgd1.
+
+---
+
+## 3. Non-Negotiable Brand, Attribution &amp; Safety Guardrails (Fixed)
+
+Keep these rules intact regardless of internal schema differences:
+1. **Brand naming:** First reference in all member-facing and prospect-facing emails must read **&quot;HelmTrax from The Great Discovery&quot;**. Never include underlying white-label vendor names or third-party competitor names in member/prospect copy.
+2. **Free-account wording:** Primary free CTA must say **&quot;Create your free account&quot;** — never promise perpetual or lifetime free guarantees.
+3. **Referral attribution integrity:** Never fall back the member referral username token to `tgd1` or any hardcoded/admin slug. If a member&#x27;s TGD referral username is missing or unlinked, block the Step 7 send with a clear prompt so they never send misattributed invites.
+4. **Evergreen URLs only:** Use `https://thegreatdiscovery.com/calendar` in company emails and `https://thegreatdiscovery.com/calendar?affiliate={{member_username}}` in Email 3B. Never hardcode single-event calendar links or hardcoded affiliate handles.
+5. **Keep evergreen drips date-free:** Never hardcode promotional cutoff dates (like January 15) inside evergreen Flow 2 emails; date-bound notices belong only in a separate one-time broadcast.
+
+---
+
+## 4. STEP 1 FOR YOU (AI) — Inspect These 8 Areas Before Assuming Anything
+
+Inspect the codebase, database models, Journey definitions, and config files for each of the following and note exact file paths/names you find:
+
+1. **Existing Step 7 / Share UI Progress:** Check whether any Step 7 screen, wizard step, modal, or invite email template was already started (for example after Dec 9). List what already exists vs. what still needs to be updated or built.
+2. **Setup Checklist &amp; Completion Flag (`6` steps vs. `17` items):** Check how setup progress is tracked (e.g., 6-step wizard vs. 17-item setup progress checklist in `member-admin/setup`) and how `setup_completed` is computed today. Identify what happens to existing partially onboarded users if Step 7 becomes the completion gate.
+3. **Real Merge-Token Syntax &amp; Data Sources:** Check the exact variable syntax your email/Journey renderer parses (e.g., `{{var}}`, `{var}`, `%var%`, Liquid, Blade, Handlebars) and where each of the 5 logical values lives (`recipient_first_name`, `member_first_name`, `member_bio_url`, `scheduling_link`, and the member&#x27;s TGD affiliate username/slug). Verify whether the member&#x27;s TGD referral username is already stored in HelmTrax or must be synced/fetched from TGD.
+4. **Free Tier Send Limits &amp; Contact Picker (`1–25` vs. `50–100+`):** Check how Free plan send caps (25 emails/day, 300/month) are enforced in the CRM, how Gmail/Microsoft top-contact selection currently works, and what UI behavior is cleanest when a Free user selects 1–25 contacts vs. tries to select 50–100+ (upgrade prompt to Starter).
+5. **Existing Incomplete Setup Journey (Flow 1):** Locate the existing Incomplete Setup Journey. Inspect its exact trigger, wait intervals (`T+0`, `+24h`, `Day +4`), exit/stop condition, sender address/reply-to, unsubscribe handling, and how editing copy/timing affects users already mid-sequence.
+6. **Plan Upgrade URL &amp; Billing/Commission Sync (Flow 2):** Compare how plan upgrades flow through `https://thegreatdiscovery.com/helmtrax` vs. HelmTrax&#x27;s internal billing route (`member-admin/billing`). Verify whether a TGD checkout upgrade automatically updates the member&#x27;s plan status in HelmTrax (so Flow 2 stops cleanly) while preserving TGD affiliate commissions.
+7. **Phase 2 Automation &amp; Suppression Capabilities (Flow 2, Flow 3 &amp; Week 1 Hygiene):** Check whether the current Journey/CRM engine supports:
+   - Enrolling members into Flow 2 (`2A` +1 hr, `2B` Day +4) when setup completes AND plan is still Free, with immediate exit on upgrade.
+   - Auto-enrolling Step 7 recipients into Flow 3 follow-ups (`3B` Day +3, `3C` Day +7) sent from the member&#x27;s CRM for Starter+ accounts while showing a locked upgrade preview for Free accounts.
+   - Suppressing Weekly Engagement Score emails during Days 0–6 after signup.
+   - Optional Phase 2 polish: cross-tenant detection to exit a prospect from Flow 3 once they create a free HelmTrax account.
+8. **Day-0 Authentication &amp; SSO Redirect Handoff:** Check how a brand-new user coming from `https://thegreatdiscovery.com/funnel/helmtrax` logs into `https://thegreatdiscovery.page/member-admin/setup` today (Phase 1) vs. what is needed for a one-click SSO button on the TGD Step 2 welcome page (Phase 2).
+
+---
+
+## 5. STEP 2 FOR YOU (AI) — Output This Clarification &amp; Confirmation Report First
+
+After inspecting the codebase, **STOP before editing or launching** and reply to Robert &amp; Saim with these 4 concise sections:
+
+1. **What Is Already Built vs. What Needs Wiring** — Grounded in real files, routes, database columns, and Journey configs you found (no guesses).
+2. **Exact Token &amp; Trigger Mapping Table** — Map our 5 logical tokens and 3 flow triggers/exits to your real variable names and event hooks, flagging any missing field (especially the TGD referral username).
+3. **Clarifying Questions Before We Build or Launch** — Ask **only** the questions the codebase could not answer, split clearly into:
+   - **A. Decisions for Robert &amp; Saim** (e.g., merge into existing Step 7 branch or replace; how existing mid-setup members should be treated; Free 1–25 enforcement UX; Starter+ Flow 3 enrollment mechanics; exact place for the 4 video cover JPGs).
+   - **B. Confirmations to Send Back to Alex Hitt / Michael (TGD)** (e.g., confirming `thegreatdiscovery.com/helmtrax` vs. `member-admin/billing` sync for affiliate commissions; missing TGD username sync if not already stored; Phase 2 SSO redirect parameters; confirming a test account for Alex&#x27;s end-to-end QA).
+4. **Proposed Safe Integration &amp; Verification Plan** — Concrete step-by-step Phase 1 plan (and Phase 2 follow-up) plus a single-account test checklist, waiting for explicit approval before making changes.
+
+---
+
+## 6. Appendix — Complete Approved Copy (All 8 Core Emails + 2 Optional Add-Ons)
+
+*(Map all logical `{{...}}` placeholders to your actual template engine syntax verified in Step 1.)*
+
+### Flow 1: Finish Setup (Phase 1 · Immediate (Target Thu–Fri, Dec 17–18))
+- Direction: Platform -&gt; New Free Member
+- Logical Trigger: New member creates a free HelmTrax account (plugs into the existing Incomplete Setup Journey).
+- Logical Exit: Stops automatically the moment setup_completed == true (Step 7 sent).
+#### Email 1A — Right Away (T+0)
+Subject: Your free HelmTrax account is ready
+```text
+Hi {{recipient_first_name}},
+
+Welcome to HelmTrax from The Great Discovery. Your free workspace is ready.
+
+Finish your setup in about 10 minutes right here:
+https://thegreatdiscovery.page/member-admin/setup
+
+Inside Setup Progress you will:
+- Turn on your profile page so people have one link to your work
+- Connect your email and calendar so bookings never double up
+- Turn on your booking link
+- Pull in your closest contacts and finish Step 7
+
+Prefer to walk through it live with us? Find our upcoming live HelmTrax training sessions on The Great Discovery calendar:
+https://thegreatdiscovery.com/calendar
+
+See you inside,
+The Great Discovery Team
+```
+#### Email 1B — Day +1 (24 Hours)
+Subject: Need a quick hand finishing HelmTrax setup?
+```text
+Hi {{recipient_first_name}},
+
+Most people pause in one of two places when setting up a new system: connecting email and calendar, or turning on a booking link.
+
+When you connect Gmail or Microsoft inside HelmTrax, we take safe, approved actions to keep your contacts and schedule organized on your behalf. You stay in control and can disconnect anytime.
+
+Pick up right where you left off here:
+https://thegreatdiscovery.page/member-admin/setup
+
+Or skip doing it alone and join a live HelmTrax setup session from our events calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team
+```
+#### Email 1C — Day +4
+Subject: Want to set up HelmTrax live with us?
+```text
+Hi {{recipient_first_name}},
+
+If you have not had time to finish your free HelmTrax setup yet, come knock it out live on one of our upcoming training sessions.
+
+View upcoming live HelmTrax sessions and add one to your calendar here:
+https://thegreatdiscovery.com/calendar
+
+In one short session you can leave with a live profile page, a working booking link, and your closest contacts organized in your CRM.
+
+Want to finish on your own right now? Open your setup checklist here:
+https://thegreatdiscovery.page/member-admin/setup
+
+The Great Discovery Team
+```
+### Flow 2: Upgrade to Paid (Phase 2 · Follow-Up (Dec 18–23))
+- Direction: Platform -&gt; Member Who Completed Setup (Still Free)
+- Logical Trigger: setup_completed == true AND plan == free.
+- Logical Exit: Stops automatically as soon as the member upgrades to Starter, Deluxe, or Pro.
+#### Email 2A — +1 Hour after Step 7
+Subject: Your invites are out: put follow-up on autopilot
+```text
+Hi {{recipient_first_name}},
+
+Your HelmTrax setup is complete and your first invites are out.
+
+Here is the simple difference as replies start coming in:
+- On HelmTrax Free ($0), you send manually up to 25 emails a day (300/mo), with 1 active booking event and no automated follow-up journeys.
+- On HelmTrax Starter ($25/mo pre-launch monthly rate), you unlock automated Email Campaigns and Journeys (1,000 emails/mo) so your contacts get timed follow-ups automatically, plus unlimited active booking events, workflows, 25,000 contacts, and 90-day analytics.
+
+Lock in pre-launch monthly pricing while it is open:
+https://thegreatdiscovery.com/helmtrax
+
+Want to see automated Journeys walked through live? Check upcoming sessions on the TGD calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team
+```
+#### Email 2B — Day +4 after Step 7
+Subject: Compare HelmTrax Starter, Deluxe, and Pro
+```text
+Hi {{recipient_first_name}},
+
+When you are ready to reach more than 25 contacts a day or put follow-up on autopilot, here is what each paid HelmTrax plan adds while pre-launch monthly pricing is open:
+
+- Starter ($25/mo): Automated Email Campaigns and Journeys (1,000 emails/mo), unlimited active booking events and workflows, 25,000 contacts, 50 GB video and 50 GB file storage.
+- Deluxe ($39/mo): Connect your own domain, remove platform branding, 50,000 contacts, 2,500 emails/mo, 250 GB storage, scheduled messages and AI summaries.
+- Pro ($49/mo): 100,000 contacts, 5,000 emails/mo, 500 GB storage, up to 3 account admins, all-time analytics, and priority support.
+
+Upgrade when you need more:
+https://thegreatdiscovery.com/helmtrax
+
+Bring any plan questions to a live HelmTrax session on our calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team
+```
+### Flow 3: Share &amp; Follow Up (3A Phase 1 · 3B–3C Phase 2 (Starter+))
+- Direction: Member&#x27;s HelmTrax CRM -&gt; Their Imported Contacts
+- Logical Trigger: Step 7 send (3A sends immediately on Free up to 25 contacts; 3B &amp; 3C auto-run on Starter+ and preview as an upgrade feature on Free).
+- Logical Exit: When a contact creates a free account, they enter Flow 1 -&gt; Flow 2 automatically. Includes a polite skip line until cross-tenant auto-exit activates in Phase 2.
+#### Email 3A — Step 7 Immediate (Free + Paid)
+Subject: A free tool I am using
+```text
+Hi {{recipient_first_name}},
+
+I just set up HelmTrax from The Great Discovery. It keeps track of my contacts, lets people book time with me, and puts everything I do behind one link, at no cost.
+
+I thought you might want to try it too. Create your free account here:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}
+```
+#### Email 3B — Day +3 (Starter+ Auto / Free Preview)
+Subject: Quick follow-up on that free tool + live walkthroughs
+```text
+Hi {{recipient_first_name}},
+
+Sending one quick follow-up in case my last note got buried. (If you already set up your free account, skip this and grab a time on my calendar below if you want a quick walkthrough.)
+
+With HelmTrax from The Great Discovery, you can keep track of up to 5,000 contacts, build 5 websites, and share one booking link at no cost. And it already works with AI.
+
+Create your free account here:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+Want to see live walkthroughs and events first? Check out the live calendar here:
+https://thegreatdiscovery.com/calendar?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}
+```
+#### Email 3C — Day +7 (Starter+ Auto / Free Preview)
+Subject: Leaving my links here anytime you need them
+```text
+Hi {{recipient_first_name}},
+
+Last quick note so I do not crowd your inbox. Leaving all three links in one spot if you want to cancel a few subscriptions later or test HelmTrax when you have 10 minutes.
+
+Create your free account anytime:
+https://thegreatdiscovery.com/funnel/helmtrax/routing?affiliate={{member_username}}
+
+See my page: {{member_bio_url}}
+Book a time with me: {{scheduling_link}}
+
+{{member_first_name}}
+```
+
+### Optional Standalone Add-Ons (Outside Evergreen Drips — Do Not Activate Without Explicit Confirmation)
+
+#### Standalone 1-Time Broadcast (Jan 12 — Outside Evergreen Drips)
+- When: Schedule separately once leadership confirms the Jan 15 pre-launch cutoff date
+- Subject: Three days left for HelmTrax pre-launch monthly pricing
+```text
+Hi {{recipient_first_name}},
+
+Quick reminder before HelmTrax pre-launch rates adjust on January 15, 2027.
+
+Your Free workspace stays free with no card needed. If you plan to use automated Email Campaigns, Journeys, unlimited booking events, or your own domain this year, subscribing before January 15 locks in your pre-launch monthly rate for life:
+
+- Starter: $25/mo (moves to $39/mo on Jan 15)
+- Deluxe: $39/mo (moves to $59/mo on Jan 15)
+- Pro: $49/mo (moves to $79/mo on Jan 15)
+
+Review plans here:
+https://thegreatdiscovery.com/helmtrax
+
+The Great Discovery Team
+```
+#### Optional Phase 2 Checkout Reminder (1 Email Max)
+- When: Enable only if TGD wires a checkout.started webhook (suppressed if Flow 1 emailed within 12h)
+- Subject: Your HelmTrax upgrade is waiting whenever you are ready
+```text
+Hi {{recipient_first_name}},
+
+Looks like you stepped away before finishing your HelmTrax upgrade.
+
+Pre-launch monthly rates are still open with no long-term lock-in (Starter $25/mo, Deluxe $39/mo, Pro $49/mo). You can finish anytime here:
+https://thegreatdiscovery.com/helmtrax
+
+Have a question before upgrading? Check our live sessions on the TGD calendar:
+https://thegreatdiscovery.com/calendar
+
+The Great Discovery Team
+```
+</pre>
+      </details>
+    </div>
+
     <div class="card">
       <div class="card-head">
         <div>
@@ -1618,6 +1913,8 @@ The Great Discovery Team</pre>
 
 **Prepared by:** Alex Hitt, VP of Marketing (Assigned Journey Implementation Lead), The Great Discovery · **Date:** 2026-12-17
 **Scope:** **7 Onboarding Steps · 8 Ready Emails · 1 New Token** — ready for Robert Proctor&#x27;s team to add directly to the current HelmTrax site (zero new TGD webhooks required for Phase 1).
+
+&gt; **Using an AI coding assistant?** Start with `SHARE-HELMTRAX-AI-HANDOFF-PROMPT.md` first — it instructs your AI to inspect what is already built in HelmTrax and ask clarifying integration questions before modifying code or enabling live Journeys.
 
 ## Project Context
 
@@ -1934,9 +2231,15 @@ Tim Taylor assigned Alex Hitt to lead the HelmTrax onboarding journey implementa
   }
 
   document.addEventListener('click', function (e) {
-    const btn = e.target.closest('[data-copy]');
+    const btn = e.target.closest('[data-copy], [data-copy-target]');
     if (!btn) return;
-    const txt = btn.getAttribute('data-copy');
+    let txt = btn.getAttribute('data-copy');
+    const targetId = btn.getAttribute('data-copy-target');
+    if (targetId) {
+      const el = document.getElementById(targetId);
+      txt = el ? el.textContent : '';
+    }
+    if (!txt) return;
     const orig = btn.textContent;
     function flash() {
       btn.textContent = 'Copied!';
